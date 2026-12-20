@@ -53,7 +53,7 @@ export function ChartFrame({
         })}
       </div>
       <div
-        className="h-full overflow-x-auto"
+        className={zoom > 1 ? "h-full overflow-x-auto overflow-y-hidden" : "h-full overflow-hidden"}
         tabIndex={0}
         aria-label="Chart, scroll horizontally when zoomed"
       >
