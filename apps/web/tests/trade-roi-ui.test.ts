@@ -18,6 +18,13 @@ vi.mock("@/lib/use-api", () => ({
 
 let container: HTMLDivElement, root: Root;
 beforeEach(() => {
+  const storage = new Map<string, string>();
+  vi.stubGlobal("localStorage", {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => { storage.set(key, String(value)); },
+    removeItem: (key: string) => { storage.delete(key); },
+    clear: () => storage.clear(),
+  });
   localStorage.setItem("journal-privacy-v1","false");
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   container = document.createElement("div");
@@ -28,6 +35,7 @@ afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
   localStorage.removeItem("journal-privacy-v1");
+  vi.unstubAllGlobals();
 });
 const render = async (overrides: Record<string, unknown>[]) => {
   state.trades = overrides.map((trade, index) => ({
