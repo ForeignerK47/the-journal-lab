@@ -1,5 +1,7 @@
 "use client";
+import { useModern } from "./workspace11";
 import { DeleteProp } from "./prop-firm-forms";
+import { Pnl } from "./pnl";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDownLeft,
@@ -10,7 +12,7 @@ import {
   Download,
   Upload,
 } from "lucide-react";
-import { FilterBar } from "./filter-bar";
+import { FilterBar, useFilters } from "./filter-bar";
 import { Field } from "./filter-fields";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
@@ -80,7 +82,8 @@ export function PropFirmTracker() {
   const [demo, setDemo] = useState<PropData | null>(null);
   const [showBreakdowns, setShowBreakdowns] = useState(false);
   const data = demo ?? savedData;
-  const privacy = usePrivacy();
+  const privacy = usePrivacy(),
+    modern12 = useModern();
   const [tab, setTab] = useState("overview"),
     [firm, setFirm] = useState(""),
     [accountId, setAccountId] = useState(""),
@@ -99,6 +102,11 @@ export function PropFirmTracker() {
   useEffect(() => {
     if (privacy) setModal(null);
   }, [privacy]);
+  const scope = useFilters();
+  useEffect(() => {
+    setFrom(scope.from || "");
+    setTo(scope.to || "");
+  }, [scope.from, scope.to]);
   const readOnly = privacy || Boolean(demo);
   const switchDemo = () => {
     setDemo(
@@ -188,6 +196,8 @@ export function PropFirmTracker() {
             .slice(0, 10),
     )
     .sort((a, b) => a.renewalOn!.localeCompare(b.renewalOn!));
+  const outcome = (minor: number, code = selectedCurrency) =>
+    code ? <Pnl value={minor / 10 ** currencyDigits(code)} currency={code} /> : "—";
   const money = (amount: number, code = selectedCurrency) =>
     privacy ? "••••" : code ? propMoney(amount, code) : "—";
   const name = (id: string | null) =>
@@ -383,6 +393,39 @@ export function PropFirmTracker() {
             </details>
           </div>
         </div>
+        {modern12 && (
+          <div className="desk12">
+            <strong>Funding history</strong>
+            <select
+              className="max-w-full rounded border bg-card p-2"
+              aria-label="Tracker section"
+              value={tab}
+              onChange={(e) => setTab(e.target.value)}
+            >
+              {["overview", "accounts", "payouts", "ledger"].map((t) => (
+                <option key={t} value={t}>
+                  {t === "ledger" ? "Transactions" : label(t)}
+                </option>
+              ))}
+            </select>
+            {!privacy && (
+              <select
+                className="max-w-full rounded border bg-card p-2"
+                aria-label="Tracked account"
+                value={accountId}
+                onChange={(e) => setAccountId(e.target.value)}
+              >
+                <option value="">All trackers</option>
+                {data?.accounts.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.firm} · {a.name}
+                  </option>
+                ))}
+              </select>
+            )}
+            <span className="text-xs">Outstanding {money(outstanding)}</span>
+          </div>
+        )}
         {demo && (
           <div
             role="status"
@@ -695,9 +738,9 @@ export function PropFirmTracker() {
                                     {byFirm.map((row) => (
                                       <tr key={row.firm} className="border-b last:border-0">
                                         <td className="py-3 pr-3">{row.firm}</td>
-                                        <td className="pr-3">{money(row.netSpend)}</td>
-                                        <td className="pr-3">{money(row.received)}</td>
-                                        <td>{money(row.net)}</td>
+                                        <td className="pr-3">{outcome(-row.netSpend)}</td>
+                                        <td className="pr-3">{outcome(row.received)}</td>
+                                        <td>{outcome(row.net)}</td>
                                       </tr>
                                     ))}
                                   </tbody>
@@ -813,10 +856,10 @@ export function PropFirmTracker() {
                                   {months.map((row) => (
                                     <tr key={row.month} className="border-b last:border-0">
                                       <td className="py-3">{row.month}</td>
-                                      <td>{money(row.spent)}</td>
-                                      <td>{money(row.refunds)}</td>
-                                      <td>{money(row.received)}</td>
-                                      <td>{money(row.net)}</td>
+                                      <td>{outcome(-row.spent)}</td>
+                                      <td>{outcome(row.refunds)}</td>
+                                      <td>{outcome(row.received)}</td>
+                                      <td>{outcome(row.net)}</td>
                                     </tr>
                                   ))}
                                 </tbody>
@@ -997,11 +1040,11 @@ export function PropFirmTracker() {
                           <div className="grid gap-3 sm:grid-cols-4">
                             <div>
                               <p className="text-xs text-muted-foreground">Expected net</p>
-                              {money(row.expected, row.entry.currency)}
+                              {outcome(row.expected, row.entry.currency)}
                             </div>
                             <div>
                               <p className="text-xs text-muted-foreground">Actual received</p>
-                              {money(row.actual, row.entry.currency)}
+                              {outcome(row.actual, row.entry.currency)}
                             </div>
                             <div>
                               <p className="text-xs text-muted-foreground">Outstanding</p>
@@ -1009,7 +1052,7 @@ export function PropFirmTracker() {
                             </div>
                             <div>
                               <p className="text-xs text-muted-foreground">Actual − expected</p>
-                              {money(row.variance, row.entry.currency)}
+                              {outcome(row.variance, row.entry.currency)}
                             </div>
                           </div>
                           <div className="flex flex-wrap gap-2">
@@ -1036,7 +1079,12 @@ export function PropFirmTracker() {
                                 >
                                   <span>
                                     {r.occurredOn} · {label(r.kind)} ·{" "}
-                                    {money(r.amountMinor, row.entry.currency)}
+                                    {r.voided
+                                      ? money(r.amountMinor, row.entry.currency)
+                                      : outcome(
+                                          r.kind === "reversal" ? -r.amountMinor : r.amountMinor,
+                                          row.entry.currency,
+                                        )}
                                     {r.voided ? " · Voided" : ""}
                                   </span>
                                   <Button
@@ -1109,12 +1157,16 @@ export function PropFirmTracker() {
                                 </p>
                               </td>
                               <td className="pr-3 tabular-nums">
-                                {money(
-                                  entry.kind === "payout"
-                                    ? (payoutById.get(entry.id)?.expected ?? 0)
-                                    : entry.amountMinor,
-                                  entry.currency,
-                                )}
+                                {entry.voided
+                                  ? money(entry.amountMinor, entry.currency)
+                                  : outcome(
+                                      entry.kind === "payout"
+                                        ? (payoutById.get(entry.id)?.expected ?? 0)
+                                        : entry.kind === "expense"
+                                          ? -entry.amountMinor
+                                          : entry.amountMinor,
+                                      entry.currency,
+                                    )}
                                 {entry.kind === "payout" && (
                                   <p className="text-xs text-muted-foreground">Expected net</p>
                                 )}

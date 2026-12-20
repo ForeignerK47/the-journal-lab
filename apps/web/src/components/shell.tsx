@@ -1,5 +1,6 @@
 "use client";
 
+import { Workspace11, useModern } from "./workspace11";
 import { BackupNotice } from "./backup-notice";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -30,7 +31,7 @@ import { cn } from "@/lib/utils";
 function JournalLabMark({ className }: { className?: string }) {
   return <img src="/journal-lab.svg" alt="" className={className} />;
 }
-import { PrivacyToggle } from "./privacy";
+import { usePrivacy, PrivacyToggle } from "./privacy";
 import { ThemeSwitch } from "./theme";
 import { PageTransition } from "./page-transition";
 import { Button, buttonVariants } from "./ui/button";
@@ -150,6 +151,22 @@ export function Shell({ children }: { children: React.ReactNode }) {
     if (value) filterQuery.set(key, value);
   }
   if (search.get("range")) filterQuery.set("range", search.get("range")!);
+  for (const k of ["priorFrom", "priorTo"]) if (search.get(k)) filterQuery.set(k, search.get(k)!);
+  const modern = useModern(),
+    shield =
+      (usePrivacy() &&
+        [
+          "/accounts",
+          "/notebook",
+          "/journal",
+          "/reports",
+          "/calendar",
+          "/prop-firms",
+          "/missed",
+          "/playbooks",
+          "/import",
+        ].some((p) => pathname === p || pathname.startsWith(p + "/"))) ||
+      false;
   if (pathname === "/login") return <>{children}</>;
   const navigation = (collapsed = false) => (
     <nav
@@ -159,17 +176,32 @@ export function Shell({ children }: { children: React.ReactNode }) {
         if ((event.target as HTMLElement).closest("a")) setMenuOpen(false);
       }}
     >
-      {NAV.map(({ href, label, icon }) => (
-        <NavLink
-          key={href}
-          href={href === "/prop-firms" ? href : filterQuery.size ? `${href}?${filterQuery}` : href}
-          label={label}
-          icon={icon}
-          collapsed={collapsed}
-          active={href === "/" ? pathname === "/" : pathname.startsWith(href)}
-        />
-      ))}
-      <div className="!my-3 border-t" />
+      {(modern ? [0, 4, 2, 3, 5, 1, 6, 7, 8, 9, 10].map((i) => NAV[i]!) : NAV).map(
+        ({ href, label, icon }, i) => (
+          <div key={href}>
+            {modern && !collapsed && (i === 0 || i === 6) && (
+              <div className="px-3 py-2 text-[10px] font-semibold tracking-widest text-muted-foreground">
+                {i === 0 ? "WORKSPACE" : "TOOLS"}
+              </div>
+            )}
+            <NavLink
+              key={href}
+              href={filterQuery.size ? `${href}?${filterQuery}` : href}
+              label={label}
+              icon={icon}
+              collapsed={collapsed}
+              active={href === "/" ? pathname === "/" : pathname.startsWith(href)}
+            />
+          </div>
+        ),
+      )}
+      {modern && !collapsed ? (
+        <div className="px-3 py-2 text-[10px] font-semibold tracking-widest text-muted-foreground">
+          MANAGEMENT
+        </div>
+      ) : (
+        <div className="!my-3 border-t" />
+      )}
       {NAV_SETUP.map(({ href, label, icon }) => (
         <NavLink
           key={href}
@@ -270,7 +302,16 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </aside>
       <PageTransition>
         <BackupNotice />
-        {children}
+        {modern && <Workspace11 />}
+        {shield && (
+          <section className="desk12">
+            <strong>Private workspace</strong>
+            <span>Turn off Privacy Mode to view these records. This page stays mounted.</span>
+          </section>
+        )}
+        <div hidden={shield} inert={shield}>
+          {children}
+        </div>
       </PageTransition>
     </div>
   );

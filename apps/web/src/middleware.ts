@@ -7,6 +7,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * handlers gate data.
  */
 export const middleware = (request: NextRequest) => {
+  if(process.env.R10_SAFE === "1" && /^\/api\/(ai|brokers|journal-update|mt5-sync|market-data\/connections)(\/|$)/.test(request.nextUrl.pathname))return NextResponse.json({error:"Disabled in isolated review"},{status:403});
   if (!process.env.JOURNAL_PASSWORD) return NextResponse.next();
   const { pathname } = request.nextUrl;
   if (pathname === "/login" || pathname === "/api/auth" || pathname === "/api/mt5-sync")

@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 
 import Link from "next/link";
 import { dayKeyOf } from "@luxalgo/journal-core";
@@ -36,11 +38,16 @@ export default function JournalPage() {
 }
 
 function Journal() {
+  const modern12 = useModern();
+  const [tab12, choose12] = useState("All days");
   const { query, timeZone } = useFilters();
   const { data, error, refresh } = useApi<{ days: JournalDay[] }>(`/api/journal?${query}`);
   // Reset the visible window immediately when filters change. Keep every day
   // available without mounting years of cards on the first render.
   const [visibleWindow, setVisibleWindow] = useState({ query, limit: PAGE_SIZE });
+  const shown = data?.days.filter(
+    (d) => !modern12 || tab12 === "All days" || (tab12 === "Reviewed" ? d.hasNote : !d.hasNote),
+  );
   const limit = visibleWindow.query === query ? visibleWindow.limit : PAGE_SIZE;
   useEffect(() => setVisibleWindow({ query, limit: PAGE_SIZE }), [query]);
 
@@ -57,6 +64,16 @@ function Journal() {
           </Link>
         }
       />
+      {modern12 && (
+        <Strip
+          title="Trading reviews"
+          options={["All days", "Reviewed", "Needs notes"]}
+          value={tab12}
+          change={choose12}
+        >
+          <span>{shown?.length ?? 0} days</span>
+        </Strip>
+      )}
       <div className="space-y-2 p-4">
         {error ? (
           <div role="alert" className="space-y-2 text-sm text-destructive">
@@ -70,12 +87,12 @@ function Journal() {
             <Skeleton className="h-48" />
           </div>
         ) : null}
-        {data?.days.length === 0 && (
+        {shown?.length === 0 && (
           <p className="py-16 text-center text-sm text-muted-foreground">
             No trading days yet — import trades or write your first day note.
           </p>
         )}
-        {data?.days.slice(0, limit).map((day) => (
+        {shown?.slice(0, limit).map((day) => (
           <Link key={day.date} href={`/journal/${day.date}?${query}`} className="block">
             <Card className="transition-colors hover:border-ring">
               <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3">

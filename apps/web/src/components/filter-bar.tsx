@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "./workspace11";
+import { Period10, Freshness } from "./period10";
 import { useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { dayKeyOf, FILTER_KEYS, readFilters, type AnalysisFilters } from "@luxalgo/journal-core";
@@ -47,7 +49,8 @@ export function FilterBar({ title, actions }: { title: string; actions?: React.R
   const router = useRouter(),
     pathname = usePathname(),
     params = useSearchParams();
-  const filters = useFilters();
+  const filters = useFilters(),
+    modern = useModern();
   const showFilters =
     ["/", "/reports", "/trades", "/calendar", "/journal", "/playbooks"].includes(pathname) ||
     pathname.startsWith("/journal/");
@@ -71,26 +74,13 @@ export function FilterBar({ title, actions }: { title: string; actions?: React.R
         </h1>
         {showFilters && (
           <>
-            <AccountSelector />
-            <div className="flex max-w-full shrink-0 items-center rounded-md border p-0.5">
-              {["7d", "30d", "90d", "ytd", "all"].map((range) => (
-                <Button
-                  key={range}
-                  variant={filters.range === range ? "secondary" : "ghost"}
-                  size="sm"
-                  className="h-7 px-2 text-xs"
-                  onClick={() => {
-                    const next = new URLSearchParams(params.toString());
-                    next.set("range", range);
-                    next.delete("from");
-                    next.delete("to");
-                    router.replace(`${pathname}?${next}`);
-                  }}
-                >
-                  {range === "all" ? "All" : range.toUpperCase()}
-                </Button>
-              ))}
-            </div>
+            {!modern && (
+              <>
+                <AccountSelector />
+                <Freshness />
+                <Period10 {...filters} />
+              </>
+            )}
             <Button
               variant="outline"
               size="sm"

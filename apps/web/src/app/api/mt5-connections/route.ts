@@ -7,6 +7,7 @@ import { handler, ok, requireValue } from "@/server/api";
 
 import { mt5Bindings, saveMt5Binding, revokeMt5Binding } from "@/server/mt5-connections";
 function dashboardHistory(enqueue: boolean) {
+  if(process.env.NODE_ENV!=="test" && process.env.R10_SAFE==="1")return ok({pending:0,simulated:true})
   return db.$client.transaction(() => {
     const active = db.$client.prepare(
       "SELECT id FROM accounts WHERE id=? AND archived_at IS NULL AND kind='import'",
@@ -36,6 +37,7 @@ export const GET = handler((request: Request) => {
     );
   }
   return ok({
+    simulated: process.env.R10_SAFE === "1",
     connections: mt5Bindings().flatMap(({ hash, ...b }) => {
       const a = db.select().from(accounts).where(eq(accounts.id, b.accountId)).get();
       return a
@@ -69,6 +71,7 @@ export const POST = handler(async (request: Request) => {
     "Same-origin JSON required.",
   );
   const b = await request.json().catch(() => null);
+  if(process.env.NODE_ENV!=="test"&&process.env.R10_SAFE==="1"&&b?.action!=="dashboard-history")return Response.json({error:"Terminal management disabled in review"},{status:403})
   requireValue(b && typeof b === "object", "Invalid connection details.");
   if (b.action === "dashboard-history") return dashboardHistory(true);
   if (b.action === "revoke") {

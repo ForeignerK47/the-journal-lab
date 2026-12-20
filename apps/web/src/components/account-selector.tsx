@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrivacy } from "./privacy";
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FlaskConical, Settings2, WalletCards } from "lucide-react";
@@ -15,7 +16,8 @@ interface AccountOption {
 
 /** Quick account switching; the full Filters panel still supports multiple accounts. */
 export function AccountSelector() {
-  const router = useRouter();
+  const router = useRouter(),
+    privacy = usePrivacy();
   const pathname = usePathname();
   const params = useSearchParams();
   const { data, error, refresh } = useApi<{ accounts: AccountOption[] }>("/api/accounts?summary=1");
@@ -57,6 +59,7 @@ export function AccountSelector() {
     }
   }
 
+  if (privacy) return <span className="text-xs">Accounts hidden</span>;
   return (
     <div className="relative min-w-0 max-w-full">
       <Select value={value} onValueChange={(value) => void select(value)} disabled={loadingDemo}>

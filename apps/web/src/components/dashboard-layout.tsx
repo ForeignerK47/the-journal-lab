@@ -1,4 +1,5 @@
 "use client";
+import { usePrivacy } from "./privacy";
 import {
   startTransition,
   useEffect,
@@ -54,7 +55,7 @@ import {
   type DashboardCardSnapshot,
 } from "./dashboard-motion";
 
-interface Widget {
+export interface Widget {
   id: string;
   label: string;
   size: DashboardCardSize;
@@ -142,7 +143,7 @@ export function DashboardLayout({ widgets }: { widgets: Widget[] }) {
       // blocking until every card and chart has rendered.
       startTransition(() => {
         try {
-          const next = readDashboardPreferences(localStorage.getItem(DASHBOARD_LAYOUT_KEY), ids);
+          const next = readDashboardPreferences(localStorage.getItem(layoutKey10()), ids);
           stateRef.current = next;
           setState(next);
           setError("");
@@ -157,10 +158,17 @@ export function DashboardLayout({ widgets }: { widgets: Widget[] }) {
     }
     read();
     const sync = (event: StorageEvent) => {
-      if (event.key === DASHBOARD_LAYOUT_KEY || event.key === null) read();
+      if (event.key === layoutKey10() || event.key === null) read();
     };
     window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
+    const breakpoint = matchMedia("(max-width:767px)");
+    breakpoint.addEventListener("change", read);
+    window.addEventListener("ui10", read);
+    return () => {
+      breakpoint.removeEventListener("change", read);
+      window.removeEventListener("ui10", read);
+      window.removeEventListener("storage", sync);
+    };
   }, [ids]);
 
   function update(
@@ -172,7 +180,7 @@ export function DashboardLayout({ widgets }: { widgets: Widget[] }) {
     stateRef.current = next;
     setState(next);
     try {
-      localStorage.setItem(DASHBOARD_LAYOUT_KEY, JSON.stringify(next));
+      localStorage.setItem(layoutKey10(), JSON.stringify(next));
       setError("");
       setFeedback(message);
       return true;
@@ -446,6 +454,7 @@ function SortableCard({
   responsiveSpans: { compact: number; medium: number; desktop: number };
   exiting: boolean;
 }) {
+  const privateMode = usePrivacy();
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, isDragging } = useSortable({
     id: widget.id,
     disabled: exiting,
@@ -487,8 +496,27 @@ function SortableCard({
         >
           <GripVertical className="h-3.5 w-3.5" />
         </Button>
-        <div className="min-w-0 flex-1 [&_[data-slot=card-header]]:pl-9">{widget.content}</div>
+        <div className="min-w-0 flex-1 [&_[data-slot=card-header]]:pl-9">
+          {privateMode ? (
+            <div className="card-sheen h-full p-5 pl-9 text-sm text-muted-foreground">
+              {widget.label}
+              <div className="mt-4 text-xl" aria-label="Hidden">
+                ••••
+              </div>
+            </div>
+          ) : (
+            widget.content
+          )}
+        </div>
       </div>
     </section>
+  );
+}
+function layoutKey10() {
+  return (
+    DASHBOARD_LAYOUT_KEY +
+    "-" +
+    document.documentElement.dataset.ui +
+    (matchMedia("(max-width:767px)").matches ? "-mobile" : "-desktop")
   );
 }

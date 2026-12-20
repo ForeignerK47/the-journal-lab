@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 import { OptionSelect } from "@/components/ui/option-select";
 
 import { HoverHint } from "@/components/ui/tooltip";
@@ -264,6 +266,8 @@ export default function ReportsPage() {
   );
 }
 function Reports() {
+  const modern12 = useModern();
+  const [ask12, setAsk12] = useState(false);
   const { query, values } = useFilters();
   const [mode, setMode] = useState<
       "overview" | "trends" | "explorer" | "breakdown" | "cross" | "compare"
@@ -280,8 +284,29 @@ function Reports() {
     <div>
       <FilterBar title="Reports" />
       <div className="space-y-4 p-4">
-        <AskJournal />
-        <div className="flex flex-wrap items-center gap-2">
+        {modern12 && (
+          <div className="desk12">
+            <strong>Performance analytics</strong>
+            <Button
+              size="sm"
+              variant="outline"
+              aria-expanded={ask12}
+              onClick={() => setAsk12(!ask12)}
+            >
+              Ask Journal · offline
+            </Button>
+          </div>
+        )}
+        <div hidden={modern12 && !ask12}>
+          <AskJournal />
+        </div>
+        <div
+          className={
+            modern12
+              ? "segments12 rounded-xl border bg-card p-2"
+              : "flex flex-wrap items-center gap-2"
+          }
+        >
           {(
             [
               ["overview", "Overview"],

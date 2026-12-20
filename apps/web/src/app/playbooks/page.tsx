@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 import { useActions } from "@/components/action-dialog";
 
 import { Suspense, useState } from "react";
@@ -29,6 +31,8 @@ export default function PlaybooksPage() {
 }
 
 function Playbooks() {
+  const modern12 = useModern();
+  const [book12, setBook12] = useState("");
   const actions = useActions();
   const { data, refresh } = useApi<{ playbooks: Playbook[] }>("/api/playbooks");
   const [open, setOpen] = useState(false);
@@ -63,58 +67,91 @@ function Playbooks() {
           </Button>
         }
       />
-      <div className="grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3">
+      {modern12 && (
+        <div className="desk12">
+          <strong>Strategy library</strong>
+          <select
+            className="max-w-full rounded border bg-card p-2"
+            aria-label="Playbook details"
+            value={book12}
+            onChange={(e) => setBook12(e.target.value)}
+          >
+            <option value="">All playbooks</option>
+            {data?.playbooks.map((b) => (
+              <option value={b.id} key={b.id}>
+                {b.name}
+              </option>
+            ))}
+          </select>
+          {book12 && (
+            <a className="underline" href={"/trades?playbookId=" + encodeURIComponent(book12)}>
+              Review linked trades
+            </a>
+          )}
+        </div>
+      )}
+      <div className={modern12 && book12 ? "p-4" : "grid gap-3 p-4 md:grid-cols-2 xl:grid-cols-3"}>
         {data?.playbooks.length === 0 && (
           <p className="col-span-full py-16 text-center text-sm text-muted-foreground">
             A playbook is a setup you trade on purpose — name it, write its rules, then tag trades
             with it and let Reports tell you if it actually pays.
           </p>
         )}
-        {data?.playbooks.map((playbook) => (
-          <Card key={playbook.id}>
-            <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
-              <CardTitle className="text-foreground text-base font-semibold">
-                {playbook.name}
-              </CardTitle>
-              <div className="ml-auto flex shrink-0 items-center gap-2">
-                <span className="text-xs text-muted-foreground">{playbook.tradeCount} trades</span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 text-muted-foreground hover:text-destructive"
-                  onClick={async () => {
-                    if (
-                      await actions.confirm(
-                        `Delete "${playbook.name}"? Trades keep their data, just lose the link.`,
-                      )
-                    ) {
-                      await postJson(`/api/playbooks/${playbook.id}`, undefined, "DELETE");
-                      refresh();
-                    }
-                  }}
-                >
-                  <Trash2 />
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-2">
-              {playbook.description && (
-                <p className="text-sm text-muted-foreground">{playbook.description}</p>
-              )}
-              {playbook.rules.length > 0 && (
-                <ul className="space-y-1 text-sm">
-                  {playbook.rules.map((rule, index) => (
-                    <li key={index} className="flex min-w-0 gap-2 break-words">
-                      <span className="text-muted-foreground">{index + 1}.</span>
-                      {rule}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <AdherenceReport bookId={playbook.id} />
-            </CardContent>
-          </Card>
-        ))}
+        {data?.playbooks
+          .filter(
+            (b) =>
+              !modern12 ||
+              !book12 ||
+              book12 === b.id ||
+              !data.playbooks.some((item) => item.id === book12),
+          )
+          .map((playbook) => (
+            <Card key={playbook.id}>
+              <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
+                <CardTitle className="text-foreground text-base font-semibold">
+                  {playbook.name}
+                </CardTitle>
+                <div className="ml-auto flex shrink-0 items-center gap-2">
+                  <span className="text-xs text-muted-foreground">
+                    {playbook.tradeCount} trades
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 text-muted-foreground hover:text-destructive"
+                    onClick={async () => {
+                      if (
+                        await actions.confirm(
+                          `Delete "${playbook.name}"? Trades keep their data, just lose the link.`,
+                        )
+                      ) {
+                        await postJson(`/api/playbooks/${playbook.id}`, undefined, "DELETE");
+                        refresh();
+                      }
+                    }}
+                  >
+                    <Trash2 />
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {playbook.description && (
+                  <p className="text-sm text-muted-foreground">{playbook.description}</p>
+                )}
+                {playbook.rules.length > 0 && (
+                  <ul className="space-y-1 text-sm">
+                    {playbook.rules.map((rule, index) => (
+                      <li key={index} className="flex min-w-0 gap-2 break-words">
+                        <span className="text-muted-foreground">{index + 1}.</span>
+                        {rule}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <AdherenceReport bookId={playbook.id} />
+              </CardContent>
+            </Card>
+          ))}
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>

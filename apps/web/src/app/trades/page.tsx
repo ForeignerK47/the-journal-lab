@@ -1,4 +1,6 @@
 "use client";
+
+import { Ledger } from "@/components/modern12";
 import { type TradeBasis, usesLots, lotSize, gainText, tradeReturn } from "@/lib/trade-display";
 import { useActions } from "@/components/action-dialog";
 
@@ -19,7 +21,8 @@ import { ArrowUpDown, Check, Columns3, Download, Tag, Trash2 } from "lucide-reac
 import { dayKeyOf, type TradeMetrics } from "@luxalgo/journal-core";
 import { FilterBar, useFilters } from "@/components/filter-bar";
 import { Pnl } from "@/components/pnl";
-import { MonetaryValue } from "@/components/privacy";
+import { useModern } from "@/components/workspace11";
+import { MonetaryValue, usePrivacy } from "@/components/privacy";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,6 +36,7 @@ import { cn, fmtDuration, fmtMoney, fmtNumber, fmtPercent } from "@/lib/utils";
 interface TradeRow extends TradeBasis {
   key: string;
   accountId: string;
+  currency: string;
   symbol: string;
   assetClass: string | null;
   contractMultiplier: number | null;
@@ -65,15 +69,40 @@ const features = tableFeatures({
 const EMPTY_TRADES: TradeRow[] = [];
 
 export default function TradesPage() {
+  const [ready12, readySet] = useState(false);
+  useEffect(() => readySet(true), []);
+  const modern12 = useModern();
+  const [advanced, setAdvanced] = useState(false);
   return (
     <Suspense fallback={<Loading />}>
-      <Trades />
+      {!ready12 ? (
+        <Loading />
+      ) : modern12 && !advanced ? (
+        <Ledger advanced={() => setAdvanced(true)} />
+      ) : (
+        <>
+          {modern12 && (
+            <div className="desk12">
+              <strong>All matching trades</strong>
+              <Button variant="outline" onClick={() => setAdvanced(false)}>
+                Return to ledger
+              </Button>
+            </div>
+          )}
+          <Trades />
+        </>
+      )}
     </Suspense>
   );
 }
 
 function Trades() {
   const actions = useActions();
+  const modern = useModern(),
+    privacy = usePrivacy();
+  const [search, setSearch] = useState("");
+  const [side, setSide] = useState("");
+
   const { query } = useFilters();
   const { data, error, refresh } = useApi<{
     trades: TradeRow[];
@@ -143,6 +172,7 @@ function Trades() {
         accessorKey: "status",
         header: "Status",
         cell: ({ getValue }) => {
+          if (privacy) return "••••";
           const status = getValue<string>();
           return (
             <Badge variant={status === "win" ? "profit" : status === "loss" ? "loss" : "secondary"}>
@@ -188,7 +218,9 @@ function Trades() {
         id: "netPnl",
         accessorKey: "netPnl",
         header: "Net P&L",
-        cell: ({ getValue }) => <Pnl value={getValue<number>()} />,
+        cell: ({ row, getValue }) => (
+          <Pnl value={getValue<number>()} currency={row.original.currency} />
+        ),
       },
       {
         id: "roi",
@@ -198,7 +230,9 @@ function Trades() {
         sortFn: "basic",
         header: mixed ? "Net %" : hasLots ? "Net gain" : "Net ROI",
         cell: ({ row, getValue }) =>
-          usesLots(row.original) ? (
+          privacy ? (
+            "••••"
+          ) : usesLots(row.original) ? (
             <span
               className="tnum"
               title={
@@ -221,9 +255,9 @@ function Trades() {
         id: "fees",
         accessorKey: "fees",
         header: "Fees",
-        cell: ({ getValue }) => (
+        cell: ({ row, getValue }) => (
           <span className="tnum text-muted-foreground">
-            <MonetaryValue>{fmtMoney(getValue<number>())}</MonetaryValue>
+            <Pnl value={-getValue<number>()} currency={row.original.currency} />
           </span>
         ),
       },
@@ -283,13 +317,29 @@ function Trades() {
           ),
       },
     ],
-    [timeZone, hasLots, mixed],
+    [timeZone, hasLots, mixed, privacy],
   );
 
+  const filtered = useMemo(
+    () =>
+      !modern || privacy
+        ? (data?.trades ?? EMPTY_TRADES)
+        : (data?.trades ?? EMPTY_TRADES).filter(
+            (t) =>
+              (!side || side === t.direction) &&
+              (!search ||
+                [t.symbol, ...t.tags]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(search.trim().toLowerCase())),
+          ),
+    [modern, privacy, data, search, side],
+  );
+  const currencies = new Set(data?.trades.map((t) => t.currency));
   const table = useTable({
     features,
     columns,
-    data: data?.trades ?? EMPTY_TRADES,
+    data: filtered,
     getRowId: (row) => row.key,
     initialState: {
       sorting: [{ id: "closedAt", desc: true }],
@@ -315,7 +365,11 @@ function Trades() {
         title="Trades"
         actions={
           <div className="flex items-center gap-2">
-            <a href={`/api/export?format=csv&${query}`} download>
+            <a
+              hidden={privacy}
+              href={privacy ? undefined : `/api/export?format=csv&${query}`}
+              download
+            >
               <Button variant="outline" size="sm">
                 <Download />
                 CSV
@@ -329,14 +383,68 @@ function Trades() {
         }
       />
       <div className="space-y-3 p-4">
-        {m && (
+        {modern && !privacy && (
+          <section
+            className="flex flex-wrap items-center gap-2 rounded-lg border bg-card p-3 text-sm"
+            aria-label="Trade ledger"
+          >
+            <strong className="mr-auto">Trade ledger · {filtered.length}</strong>
+            <input
+              className="max-w-full rounded-md border p-2"
+              placeholder="Search symbol or tag"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(0);
+                table.resetRowSelection();
+              }}
+            />
+            <select
+              aria-label="Position direction"
+              value={side}
+              className="rounded-md border bg-card p-2"
+              onChange={(e) => {
+                setSide(e.target.value);
+                setPage(0);
+                table.resetRowSelection();
+              }}
+            >
+              <option value="">Both sides</option>
+              <option value="long">Long</option>
+              <option value="short">Short</option>
+            </select>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => {
+                setSide("");
+                setSearch("");
+                setPage(0);
+                table.resetRowSelection();
+              }}
+            >
+              Clear search
+            </Button>
+            {(search || side) && (
+              <p className="basis-full text-xs">
+                Search narrows the table only. Statistics and CSV use reporting filters.
+              </p>
+            )}
+          </section>
+        )}
+        {currencies.size > 1 && <p>Choose accounts in one currency to see combined statistics.</p>}
+        {m && !privacy && currencies.size <= 1 && (
           <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 xl:grid-cols-4">
             <Card>
               <CardHeader>
                 <CardTitle>Net cumulative P&L</CardTitle>
               </CardHeader>
               <CardContent>
-                <Pnl value={m.netPnl} className="text-xl font-semibold" />
+                <Pnl
+                  value={m.netPnl}
+                  currency={data?.trades[0]?.currency}
+                  className="text-xl font-semibold"
+                />
                 <span className="ml-2 text-xs text-muted-foreground">{m.closedTrades} trades</span>
               </CardContent>
             </Card>

@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 
 import { Suspense, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -23,6 +25,7 @@ export default function CalendarPage() {
 }
 
 function CalendarView() {
+  const modern12 = useModern();
   const { query, timeZone } = useFilters();
   const [selection, setMonth] = useState<{ year: number; month: number } | null>(null);
   const { data, error, refresh } = useApi<CalendarResponse>(
@@ -71,6 +74,29 @@ function CalendarView() {
           </div>
         }
       />
+      {modern12 && (
+        <div className="desk12">
+          <strong>Monthly performance</strong>
+          <input
+            aria-label="Jump to month"
+            className="max-w-full rounded-lg border p-2"
+            type="month"
+            min="1900-01"
+            max="9999-12"
+            value={month.year + "-" + String(month.month).padStart(2, "0")}
+            onChange={(e) => {
+              const [year, m] = e.target.value.split("-").map(Number);
+              if (year && m) setMonth({ year, month: m });
+            }}
+          />
+          <Button
+            variant="outline"
+            onClick={() => setMonth({ year: +today.slice(0, 4), month: +today.slice(5, 7) })}
+          >
+            Today
+          </Button>
+        </div>
+      )}
       {data?.currencyScope && <CurrencyNotice scope={data.currencyScope} />}
       <div className="space-y-4 p-4">
         <Card>

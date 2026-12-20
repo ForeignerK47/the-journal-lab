@@ -22,12 +22,32 @@ import { getTimeZone, getCurrencyConversion } from "@/server/settings";
 import { currencyProjection } from "@/server/currency-conversion";
 import { queryTrades, type TradeFilters } from "@/server/trades-query";
 
+// Local to this authenticated journal. External commits and same-connection writes
+// both invalidate snapshots. Bound resident response size and entry count.
+const recent = new Map<string, string>();
+function version() {
+  return JSON.stringify(
+    db.$client
+      .prepare("SELECT total_changes() AS writes, data_version AS version FROM pragma_data_version")
+      .get(),
+  );
+}
 /** The entire dashboard in one request. */
 export const GET = handler(async (request: Request) => {
   const url = new URL(request.url);
   const timeZone = getTimeZone();
   const filters: TradeFilters = readFilters(url.searchParams);
 
+  const dashboard = url.searchParams.get("view") === "dashboard";
+  const key = dashboard
+    ? JSON.stringify([url.search, dayKeyOf(new Date().toISOString(), timeZone), version()])
+    : "";
+  const cached = recent.get(key);
+  const respond = (body: string) =>
+    new Response(body, {
+      headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" },
+    });
+  if (cached) return respond(cached);
   const { trades: originalTrades } = queryTrades(filters);
   const accountRows = db.select().from(accounts).orderBy(asc(accounts.createdAt)).all();
   const selected = filters.accounts
@@ -45,6 +65,8 @@ export const GET = handler(async (request: Request) => {
   } = currencyProjection(originalTrades, selected, getCurrencyConversion());
 
   const { metrics, days, equity } = computeOverview(trades, { timeZone, initialBalance });
+  if (url.searchParams.get("view") === "overview")
+    return ok({ currencyScope, metrics: currencyScope.monetary ? metrics : null });
   const accountCurrencies = new Map(accountRows.map((a) => [a.id, a.currency]));
 
   const today = dayKeyOf(new Date().toISOString(), timeZone);
@@ -57,7 +79,7 @@ export const GET = handler(async (request: Request) => {
       trade.closedAt &&
       dayKeyOf(trade.closedAt, timeZone).startsWith(calendarPrefix),
   );
-  return ok({
+  const response = {
     timeZone,
     currencies: currencyScope.monetary
       ? [currencyScope.currency ?? "USD"]
@@ -87,22 +109,24 @@ export const GET = handler(async (request: Request) => {
     edgeScore: currencyScope.monetary ? computeEdgeScore(metrics) : null,
     days,
     dailyCumulative: dailyCumulativeFromDays(days),
-    equity,
+    equity: dashboard ? undefined : equity,
     calendar: calendarMonthFromDays(days, calendarYear, calendarMonthNum),
     calendarCurrencies: currencyScope.monetary
       ? [currencyScope.currency ?? "USD"]
       : currencyScope.sourceCurrencies,
     runningPnl: currencyScope.monetary ? calendarRunningPnl(calendarTrades, timeZone) : {},
-    buckets: {
-      symbol: bySymbol(trades).slice(0, 20),
-      tag: byTag(trades),
-      mistake: byMistake(trades),
-      playbook: byPlaybook(trades),
-      weekday: byWeekday(trades, timeZone),
-      hour: byHour(trades, timeZone),
-      duration: byDuration(trades),
-      direction: byDirection(trades),
-    },
+    buckets: dashboard
+      ? { hour: byHour(trades, timeZone) }
+      : {
+          symbol: bySymbol(trades).slice(0, 20),
+          tag: byTag(trades),
+          mistake: byMistake(trades),
+          playbook: byPlaybook(trades),
+          weekday: byWeekday(trades, timeZone),
+          hour: byHour(trades, timeZone),
+          duration: byDuration(trades),
+          direction: byDirection(trades),
+        },
     openPositions: originalTrades
       .filter((t) => t.status === "open")
       .map((t) => ({
@@ -129,5 +153,12 @@ export const GET = handler(async (request: Request) => {
         status: t.status,
       })),
     initialBalance,
-  });
+  };
+  if (!dashboard) return ok(response);
+  const body = JSON.stringify(response);
+  if (body.length < 4 * 1024 * 1024 && JSON.stringify([url.search, today, version()]) === key) {
+    if (recent.size >= 4) recent.delete(recent.keys().next().value!);
+    recent.set(key, body);
+  }
+  return respond(body);
 });

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useActions } from "@/components/action-dialog";
 import { useEffect, useMemo, useState } from "react";
 import { basket, distance, level as cashLevel } from "@/lib/position-levels";
+import { useModern } from "@/components/workspace11";
 import { usePrivacy } from "@/components/privacy";
 import { position, clock, type Feed, type Position } from "@/lib/risk";
 import { convertRule, tradingStats, qualifyingDays } from "@/lib/account-rules";
@@ -377,6 +378,7 @@ function Account({
   refresh: () => void;
 }) {
   const actions = useActions();
+  const modern12 = useModern();
   const { s, config: c, initial } = a;
   const [dailyOpen, openDaily] = useState(false);
   const [editing, edit] = useState(false);
@@ -613,11 +615,58 @@ function Account({
         {panel ?? "Refresh to update the account."}
       </section>
     );
+  const overview12 = (
+    <section className="risk12">
+      <div className="bar">
+        <h2>Account overview</h2>
+        <span>Snapshot · {stale ? "Delayed snapshot" : "Recent snapshot"}</span>
+        <a className="underline" href="/accounts">
+          Connection history
+        </a>
+      </div>
+      <div className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          ["Starting balance", cash(initial)],
+          ["Balance", cash(s?.balance)],
+          ["Equity", cash(s?.equity)],
+          ["Overall change", pnl(overall)],
+          ["Realised today", pnl(commissions.cash)],
+          ["Floating P&L", pnl(s?.floating)],
+          ["Today incl. floating", stale ? "Unavailable" : pnl(net)],
+          ["Net commissions", pnl(commissions.daily==null?null:-commissions.daily)],
+          [
+            "Daily allowance",
+            remaining(
+              c.daily,
+              level.daily == null ? null : Math.max(level.daily, level.overall ?? -Infinity),
+            ) || (c.daily ? "Unavailable" : "Off"),
+          ],
+          [
+            "Overall allowance",
+            remaining(c.total, level.overall) || (c.total ? "Unavailable" : "Off"),
+          ],
+          ["Qualifying days", c.days ? (days ?? "—") + " / " + c.days : "Off"],
+          ["Best day share", consistency == null ? "—" : pct(consistency)],
+        ].map(([label, value], i) => (
+          <div key={i} className="rounded-lg border p-3">
+            <span className="block text-xs text-muted-foreground">{label}</span>
+            <strong className="mt-1 block text-lg tabular-nums">{value}</strong>
+          </div>
+        ))}
+      </div>
+      <p className="px-4 pb-4 text-xs text-muted-foreground">
+        Reset {c.reset} · {c.zone} · {today} · {s?.positions.length ?? 0} open positions. Account
+        change includes cash activity.
+      </p>
+    </section>
+  );
   return (
     <Cards
       account={a.id}
       items={{
-        summary: (
+        summary: modern12 ? (
+          overview12
+        ) : (
           <div className="summary">
             <div>
               <CardTitle>
@@ -698,7 +747,7 @@ function Account({
               </div>
               <div>
                 <CardTitle>Commissions paid</CardTitle>
-                <strong>{cash(commissions.daily)}</strong>
+                <strong>{pnl(commissions.daily==null?null:-commissions.daily)}</strong>
               </div>
               <div>
                 <CardTitle>Win rate</CardTitle>

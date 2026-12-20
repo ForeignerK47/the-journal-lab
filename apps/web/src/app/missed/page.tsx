@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 import { OptionSelect } from "@/components/ui/option-select";
 import { Checkbox } from "@/components/ui/checkbox";
 
@@ -45,6 +47,8 @@ export default function MissedPage() {
   );
 }
 function Missed() {
+  const modern12 = useModern();
+  const [side12, sideSet12] = useState("All sides");
   const { data, error, refresh } = useApi<{ trades: Missed[] }>("/api/workspace/missed"),
     { data: books } = useApi<{ playbooks: { id: string; name: string }[] }>("/api/playbooks");
   const [open, setOpen] = useState(false),
@@ -81,6 +85,9 @@ function Missed() {
     data?.trades.filter(
       (t) =>
         Boolean(t.archivedAt) === archived &&
+        (!modern12 ||
+          side12 === "All sides" ||
+          side12.toLowerCase() === t.direction.toLowerCase()) &&
         `${t.symbol} ${t.notes}`.toLowerCase().includes(search.toLowerCase()),
     ) ?? [];
   const formField = (
@@ -110,6 +117,18 @@ function Missed() {
           </Button>
         }
       />
+      {modern12 && (
+        <Strip
+          title="Missed opportunities"
+          options={["All sides", "Long", "Short"]}
+          value={side12}
+          change={sideSet12}
+        >
+          <Button size="sm" variant="outline" onClick={() => setArchived(!archived)}>
+            {archived ? "Active records" : "View archive"}
+          </Button>
+        </Strip>
+      )}
       <div className="space-y-4 p-4">
         <p className="text-sm text-muted-foreground">
           Record setups you watched but did not take. These observations never enter your trade

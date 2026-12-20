@@ -81,7 +81,7 @@ export function ManualTradeEntry({ onSaved }: { onSaved: () => void }) {
   };
 
   return (
-    <fieldset disabled={busy} className="min-w-0 space-y-3">
+    <div role="group" aria-label="Manual trade" inert={busy} className="min-w-0 space-y-3">
       <AccountPicker value={accountId} onChange={setAccountId} kind="manual" />
       <div>
         <Label htmlFor={`${fieldId}-symbol`} className="mb-1 block text-xs text-muted-foreground">
@@ -96,11 +96,13 @@ export function ManualTradeEntry({ onSaved }: { onSaved: () => void }) {
       </div>
       <div className="manual-executions space-y-3">
         {legs.map((leg, index) => (
-          <fieldset
+          <div
+            role="group"
+            aria-label={`Execution ${index + 1}`}
             key={index}
             className="manual-execution-row grid min-w-0 gap-2 rounded-lg border p-3"
           >
-            <legend className="px-1 text-xs text-muted-foreground">Execution {index + 1}</legend>
+            <span className="col-span-full text-xs font-medium">Execution {index + 1}</span>
             <label className="manual-execution-date grid min-w-0 gap-1 text-xs text-muted-foreground">
               Date & time
               <Input
@@ -155,7 +157,7 @@ export function ManualTradeEntry({ onSaved }: { onSaved: () => void }) {
                 />
               </MonetaryField>
             </label>
-          </fieldset>
+          </div>
         ))}
       </div>
       <div className="space-y-1">
@@ -207,6 +209,6 @@ export function ManualTradeEntry({ onSaved }: { onSaved: () => void }) {
         {symbol || "the symbol"} are stitched into round trips automatically (
         {fmtNumber(legs.filter((leg) => leg.datetime).length, 0)} legs so far).
       </p>
-    </fieldset>
+    </div>
   );
 }

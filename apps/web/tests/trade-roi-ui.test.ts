@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { PrivacyProvider } from "../src/components/privacy";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -17,6 +18,7 @@ vi.mock("@/lib/use-api", () => ({
 
 let container: HTMLDivElement, root: Root;
 beforeEach(() => {
+  localStorage.setItem("journal-privacy-v1","false");
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
   container = document.createElement("div");
   document.body.append(container);
@@ -25,6 +27,7 @@ beforeEach(() => {
 afterEach(async () => {
   await act(async () => root.unmount());
   container.remove();
+  localStorage.removeItem("journal-privacy-v1");
 });
 const render = async (overrides: Record<string, unknown>[]) => {
   state.trades = overrides.map((trade, index) => ({
@@ -44,7 +47,7 @@ const render = async (overrides: Record<string, unknown>[]) => {
     rating: null,
     ...trade,
   }));
-  await act(async () => root.render(createElement(TradesPage)));
+  await act(async () => root.render(createElement(PrivacyProvider,{children:createElement(TradesPage)})));
 };
 const roiValues = () => {
   const headers = [...container.querySelectorAll("thead th")];
@@ -103,4 +106,11 @@ it("shows MT5 lot size and signed account gains, with no price fallback for miss
   expect(cells("Net gain")).toEqual(["+1.36%", "-0.70%", "–", "0.00%"]);
   const { lotSize } = await import("../src/lib/trade-display");
   expect(lotSize(2.17 + 3 + 24 + 0.28 + 0.28)).toBe("29.73");
+});
+
+it("masks ROI and status in privacy mode",async()=>{
+  localStorage.setItem("journal-privacy-v1","true");
+  await render([{netPnl:10}]);
+  expect(roiValues()).toEqual(["••••"]);
+  expect(container.querySelector("tbody")?.textContent).not.toContain("WIN");
 });

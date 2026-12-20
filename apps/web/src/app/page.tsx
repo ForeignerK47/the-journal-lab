@@ -16,6 +16,7 @@ import type { CurrencyScope } from "@/lib/currencies";
 import { CalendarPnl } from "@/components/calendar-pnl";
 import { DailyBars } from "@/components/charts/daily-bars";
 import { EdgeRadar } from "@/components/charts/edge-radar";
+import { Curve12 } from "@/components/modern12";
 import { EquityArea } from "@/components/charts/equity-area";
 import { Gauge } from "@/components/charts/gauge";
 import { RelativeDrawdownBars } from "@/components/charts/relative-drawdown-bars";
@@ -35,7 +36,8 @@ import {
 import { FilterBar, useFilters } from "@/components/filter-bar";
 import { AddTradeDialog } from "@/components/add-trade-dialog";
 import { DashboardLayout } from "@/components/dashboard-layout";
-import { MonetaryValue } from "@/components/privacy";
+import { usePrivacy, MonetaryValue } from "@/components/privacy";
+import { Snapshot11, useModern } from "@/components/workspace11";
 import { Pnl } from "@/components/pnl";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -97,7 +99,9 @@ export default function DashboardPage() {
 
 function Dashboard() {
   const { query } = useFilters();
-  const { data, loading, error, refresh } = useApi<StatsPayload>(`/api/stats?${query}`);
+  const { data, loading, error, refresh } = useApi<StatsPayload>(
+    `/api/stats?view=dashboard&${query}`,
+  );
 
   return (
     <>
@@ -126,6 +130,23 @@ function DashboardContent({
   refresh: () => void;
   query: string;
 }) {
+  const modern = useModern(),
+    privacy = usePrivacy();
+  const arrange11 = (
+    widgets: import("@/components/dashboard-layout").Widget[],
+  ): import("@/components/dashboard-layout").Widget[] =>
+    modern
+      ? [
+          {
+            id: "snapshot11",
+            label: "Account snapshot",
+            size: "small",
+            layoutGroup: "summary",
+            content: <Snapshot11 />,
+          },
+          ...[0, 1, 2, 12, 6, 7, 8, 9, 3, 4, 5, 10, 11, 13, 14, 15].map((i) => widgets[i]!),
+        ]
+      : widgets;
   if (loading && !data) return <DashboardSkeleton />;
   if (!data)
     return (
@@ -145,6 +166,7 @@ function DashboardContent({
       </div>
     );
   if (!data.currencyScope.monetary) {
+    if (privacy) return <p className="p-4">Account summaries hidden in Privacy Mode.</p>;
     const closed = data.currencyGroups.reduce((sum, group) => sum + group.metrics.closedTrades, 0);
     const wins = data.currencyGroups.reduce((sum, group) => sum + group.metrics.wins, 0);
     return (
@@ -228,7 +250,7 @@ function DashboardContent({
     <>
       <CurrencyNotice scope={data.currencyScope} />
       <DashboardLayout
-        widgets={[
+        widgets={arrange11([
           {
             id: "widget-0",
             label: "Net P&L",
@@ -263,7 +285,7 @@ function DashboardContent({
                   )}
                   <div className="mt-1 text-xs text-muted-foreground">
                     {fmtCount(m.closedTrades, "closed trade")} ·{" "}
-                    <MonetaryValue>{fmtMoney(m.fees, currency)}</MonetaryValue> fees
+                    <Pnl value={-m.fees} currency={currency} /> fees
                   </div>
                 </CardContent>
               </Card>
@@ -441,7 +463,7 @@ function DashboardContent({
           {
             id: "widget-6",
             label: "Cumulative P&L",
-            size: "medium",
+            size: modern ? "wide" : "medium",
             layoutGroup: "visuals",
             content: (
               <Card className="dashboard-visual-card h-full">
@@ -453,10 +475,14 @@ function DashboardContent({
                   </HelpHint>
                 </CardHeader>
                 <CardContent>
-                  <EquityArea
-                    currency={currency}
-                    data={data.dailyCumulative.map((p) => ({ t: p.t, cumNetPnl: p.cumNetPnl }))}
-                  />
+                  {modern ? (
+                    <Curve12 points={data.dailyCumulative} currency={currency} />
+                  ) : (
+                    <EquityArea
+                      currency={currency}
+                      data={data.dailyCumulative.map((p) => ({ t: p.t, cumNetPnl: p.cumNetPnl }))}
+                    />
+                  )}
                   <RelativeDrawdownBars
                     data={relativeDrawdownCurve(data.dailyCumulative, data.initialBalance)}
                   />
@@ -655,7 +681,7 @@ function DashboardContent({
             id: "widget-12",
             label: "Expectancy / trade",
             size: "small",
-            layoutGroup: "secondary",
+            layoutGroup: modern ? "summary" : "secondary",
             content: (
               <Card className="h-full">
                 <StatHeader
@@ -769,7 +795,7 @@ function DashboardContent({
               </Card>
             ),
           },
-        ]}
+        ])}
       />
     </>
   );

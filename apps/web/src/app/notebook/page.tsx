@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 import { useActions } from "@/components/action-dialog";
 import { OptionSelect } from "@/components/ui/option-select";
 
@@ -40,6 +42,7 @@ export default function NotebookPage() {
 }
 
 function Notebook() {
+  const modern12 = useModern();
   const [folder, setFolder] = useState("all");
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -198,6 +201,26 @@ function Notebook() {
           </Button>
         }
       />
+      {modern12 && (
+        <div className="desk12">
+          <strong>Notebook</strong>
+          <div className="segments12">
+            <button aria-pressed={folder === "all"} onClick={() => setFolder("all")}>
+              All notes
+            </button>
+            {data?.folders
+              .filter((f) => f.id !== "all")
+              .map((f) => (
+                <button key={f.id} aria-pressed={folder === f.id} onClick={() => setFolder(f.id)}>
+                  {f.name}
+                </button>
+              ))}
+          </div>
+          <Button variant="outline" size="sm" onClick={() => setFolderOpen(true)}>
+            New folder
+          </Button>
+        </div>
+      )}
       <div className="notebook-workspace" data-note-open={Boolean(selected)}>
         <div className="notebook-folders min-w-0 space-y-0.5 overflow-y-auto border-r p-2">
           <button

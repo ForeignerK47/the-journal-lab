@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip, NameEditor } from "@/components/modern12";
 import { useActions } from "@/components/action-dialog";
 
 import { Suspense, useState } from "react";
@@ -26,7 +28,7 @@ import {
 } from "@/components/ui/select";
 import { postJson, useApi } from "@/lib/use-api";
 import { fmtCount, fmtMoney, fmtSyncTime } from "@/lib/utils";
-import { MonetaryValue, MonetaryField } from "@/components/privacy";
+import { usePrivacy, MonetaryValue, MonetaryField } from "@/components/privacy";
 
 import { PropFirmModal, type PropModal } from "@/components/prop-firm-forms";
 import { label, propMoney, type PropData } from "@/lib/prop-firms";
@@ -55,7 +57,11 @@ export default function AccountsPage() {
 }
 
 function Accounts() {
+  const modern12 = useModern();
+  const [scope12, filter12] = useState("All"),
+    [term12, find12] = useState("");
   const actions = useActions();
+  const privateMode = usePrivacy();
   const { data, refresh } = useApi<{ accounts: AccountRow[] }>("/api/accounts");
   const { data: prop, refresh: reload, error: propError } = useApi<PropData>("/api/prop-firms");
   const [modal, open] = useState<PropModal | null>(null);
@@ -115,7 +121,26 @@ function Accounts() {
       {modal && prop && (
         <PropFirmModal modal={modal} data={prop} close={() => open(null)} refresh={update} />
       )}
-      <Mt5Connections key={version} onChange={refresh} />
+      {modern12 && (
+        <Strip
+          title="Trading accounts"
+          options={["All", "Manual", "Import", "Connections", "Archived"]}
+          value={scope12}
+          change={filter12}
+        >
+          {!privateMode && (
+            <input
+              value={term12}
+              onChange={(e) => find12(e.target.value)}
+              placeholder="Search accounts"
+              className="max-w-full rounded-lg border p-2"
+            />
+          )}
+        </Strip>
+      )}
+      <div hidden={modern12 && !["All", "Connections"].includes(scope12)}>
+        <Mt5Connections key={version} onChange={refresh} />
+      </div>
       <Dialog open={creating} onOpenChange={setCreating}>
         <DialogContent className="firm-dialog sm:max-w-2xl">
           <DialogHeader>
@@ -139,283 +164,310 @@ function Accounts() {
             No accounts yet — use New prop account or Personal account to create your first one.
           </p>
         )}
-        {data?.accounts.map((account) => (
-          <Card key={account.id} className={account.archivedAt ? "opacity-60" : undefined}>
-            <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
-              <CardTitle className="min-w-0 flex-1 text-base font-semibold normal-case tracking-normal text-foreground">
-                <span className="block break-words">{account.name}</span>
-                <Badge variant="secondary" className="mt-1.5 mr-2">
-                  {account.kind}
-                </Badge>
-                {account.broker && (
-                  <span className="text-xs font-normal text-muted-foreground">
-                    {account.broker}
+        {data?.accounts
+          .filter(
+            (a) =>
+              !modern12 ||
+              ((scope12 === "All" ||
+                (scope12 === "Archived"
+                  ? !!a.archivedAt
+                  : !a.archivedAt &&
+                    a.kind === (scope12 === "Connections" ? "sync" : scope12.toLowerCase()))) &&
+                (privateMode || a.name.toLowerCase().includes(term12.toLowerCase()))),
+          )
+          .map((account) => (
+            <Card key={account.id} className={account.archivedAt ? "opacity-60" : undefined}>
+              <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
+                <CardTitle className="min-w-0 flex-1 text-base font-semibold normal-case tracking-normal text-foreground">
+                  <span className="block break-words">
+                    {privateMode ? "Account" : account.name}
                   </span>
-                )}
-              </CardTitle>
-              <div className="ml-auto flex shrink-0 items-center gap-1">
-                {account.kind === "sync" && (
+                  <Badge variant="secondary" className="mt-1.5 mr-2">
+                    {account.kind}
+                  </Badge>
+                  {account.broker && (
+                    <span className="text-xs font-normal text-muted-foreground">
+                      {account.broker}
+                    </span>
+                  )}
+                </CardTitle>
+                <div className="ml-auto flex flex-wrap items-center gap-1">
+                  {modern12 && !privateMode && (
+                    <NameEditor id={account.id} name={account.name} refresh={refresh} />
+                  )}
+                  {account.kind === "sync" && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8"
+                      disabled={syncing === account.id}
+                      onClick={() => void sync(account.id)}
+                      title="Sync now"
+                    >
+                      <RefreshCw className={syncing === account.id ? "animate-spin" : undefined} />
+                    </Button>
+                  )}
                   <Button
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8"
-                    disabled={syncing === account.id}
-                    onClick={() => void sync(account.id)}
-                    title="Sync now"
-                  >
-                    <RefreshCw className={syncing === account.id ? "animate-spin" : undefined} />
-                  </Button>
-                )}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  title={account.archivedAt ? "Unarchive" : "Archive"}
-                  onClick={() =>
-                    void action(account.id, {
-                      action: account.archivedAt ? "unarchive" : "archive",
-                    })
-                  }
-                >
-                  {account.archivedAt ? <ArchiveRestore /> : <Archive />}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 text-muted-foreground hover:text-destructive"
-                  title="Delete journal account permanently"
-                  aria-label="Delete journal account permanently"
-                  onClick={async () => {
-                    const confirm = await actions.input(
-                      "Permanently delete all journal trades, trade attachments, history and MT5 access? Prop records and backups stay. This does not close broker positions. Type " +
-                        account.name +
-                        " to confirm.",
-                      "Permanent deletion",
-                      "Account name",
-                    );
-                    if (confirm !== account.name) return;
-                    try {
-                      await postJson(`/api/accounts/${account.id}`, { confirm }, "DELETE");
-                      update();
-                    } catch (e) {
-                      await actions.info((e as Error).message);
+                    title={account.archivedAt ? "Unarchive" : "Archive"}
+                    onClick={() =>
+                      void action(account.id, {
+                        action: account.archivedAt ? "unarchive" : "archive",
+                      })
                     }
-                  }}
-                >
-                  <Trash2 />
-                </Button>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {prop?.accounts
-                .filter((p) => p.journalAccountId === account.id)
-                .map((p) => {
-                  const paid = prop.entries
-                    .filter((x) => x.accountId === p.id && !x.voided && x.kind === "expense")
-                    .reduce((s, e) => s + e.amountMinor, 0);
-                  return (
-                    <section
-                      key={p.id}
-                      className="rounded-lg border p-3 space-y-2 text-sm [overflow-wrap:anywhere]"
-                    >
-                      <strong>
-                        {p.firm} · {p.profile ? plans[p.profile.plan] : p.name}
-                      </strong>
-                      <p className="text-muted-foreground">
-                        {p.program === "verification" ? "Phase 2" : label(p.program)} ·{" "}
-                        {p.archived ? "Archived" : label(p.status)} · Expenses{" "}
-                        <MonetaryValue>{propMoney(paid, p.currency)}</MonetaryValue>
-                      </p>
-                      <div className="account-row-actions flex flex-wrap gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => open({ kind: "account", account: p })}
-                        >
-                          Edit prop details
-                        </Button>
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => open({ kind: "entry", type: "expense", accountId: p.id })}
-                        >
-                          Add expense
-                        </Button>
-                        {(p.program.includes("funded") || p.program === "live") && (
+                  >
+                    {account.archivedAt ? <ArchiveRestore /> : <Archive />}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    title="Delete journal account permanently"
+                    aria-label="Delete journal account permanently"
+                    onClick={async () => {
+                      const confirm = await actions.input(
+                        "Permanently delete all journal trades, trade attachments, history and MT5 access? Prop records and backups stay. This does not close broker positions. Type " +
+                          account.name +
+                          " to confirm.",
+                        "Permanent deletion",
+                        "Account name",
+                      );
+                      if (confirm !== account.name) return;
+                      try {
+                        await postJson(`/api/accounts/${account.id}`, { confirm }, "DELETE");
+                        update();
+                      } catch (e) {
+                        await actions.info((e as Error).message);
+                      }
+                    }}
+                  >
+                    <Trash2 />
+                  </Button>
+                </div>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {prop?.accounts
+                  .filter((p) => p.journalAccountId === account.id)
+                  .map((p) => {
+                    const paid = prop.entries
+                      .filter((x) => x.accountId === p.id && !x.voided && x.kind === "expense")
+                      .reduce((s, e) => s + e.amountMinor, 0);
+                    return (
+                      <section
+                        key={p.id}
+                        className="rounded-lg border p-3 space-y-2 text-sm [overflow-wrap:anywhere]"
+                      >
+                        <strong>
+                          {p.firm} · {p.profile ? plans[p.profile.plan] : p.name}
+                        </strong>
+                        <p className="text-muted-foreground">
+                          {p.program === "verification" ? "Phase 2" : label(p.program)} ·{" "}
+                          {p.archived ? "Archived" : label(p.status)} · Expenses{" "}
+                          <MonetaryValue>{propMoney(paid, p.currency)}</MonetaryValue>
+                        </p>
+                        <div className="account-row-actions flex flex-wrap gap-2">
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => open({ kind: "entry", type: "payout", accountId: p.id })}
+                            onClick={() => open({ kind: "account", account: p })}
                           >
-                            Track payout
+                            Edit prop details
                           </Button>
-                        )}
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => open({ kind: "detail", type: "account", id: p.id })}
-                        >
-                          Details
-                        </Button>
-                        {p.status !== "active" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              open({ kind: "entry", type: "expense", accountId: p.id })
+                            }
+                          >
+                            Add expense
+                          </Button>
+                          {(p.program.includes("funded") || p.program === "live") && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() =>
+                                open({ kind: "entry", type: "payout", accountId: p.id })
+                              }
+                            >
+                              Track payout
+                            </Button>
+                          )}
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => open({ kind: "account", parent: p, create: true })}
+                            onClick={() => open({ kind: "detail", type: "account", id: p.id })}
                           >
-                            Next attempt / phase
+                            Details
                           </Button>
-                        )}
-                      </div>
-                    </section>
-                  );
-                })}
-              {prop &&
-                !prop.accounts.some(
-                  (p) => p.journalAccountId === account.id && p.status === "active" && !p.archived,
+                          {p.status !== "active" && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => open({ kind: "account", parent: p, create: true })}
+                            >
+                              Next attempt / phase
+                            </Button>
+                          )}
+                        </div>
+                      </section>
+                    );
+                  })}
+                {prop &&
+                  !prop.accounts.some(
+                    (p) =>
+                      p.journalAccountId === account.id && p.status === "active" && !p.archived,
+                  ) && (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => open({ kind: "account", link: account })}
+                    >
+                      Link prop firm
+                    </Button>
+                  )}
+                {prop?.accounts.some(
+                  (x) => !x.journalAccountId && !x.archived && x.status === "active",
                 ) && (
+                  <select
+                    className="block max-w-full border rounded-md bg-background p-2 text-sm"
+                    aria-label="Link existing prop record"
+                    value=""
+                    onChange={(e) => {
+                      const p = prop.accounts.find((x) => x.id === e.target.value);
+                      if (p) open({ kind: "account", account: p, link: account });
+                    }}
+                  >
+                    <option value="">Link existing prop record…</option>
+                    {prop.accounts
+                      .filter((x) => !x.journalAccountId && !x.archived && x.status === "active")
+                      .map((x) => (
+                        <option key={x.id} value={x.id}>
+                          {x.firm} · {x.name}
+                        </option>
+                      ))}
+                  </select>
+                )}
+                {account.snapshot && (
+                  <div className="text-sm">
+                    {account.snapshot.balance !== undefined && (
+                      <div>
+                        Broker balance:{" "}
+                        <MonetaryValue>
+                          {fmtMoney(account.snapshot.balance, account.currency).replace("+", "")}
+                        </MonetaryValue>
+                      </div>
+                    )}
+                    Broker equity:{" "}
+                    <span className="tnum font-medium">
+                      <MonetaryValue>
+                        {fmtMoney(account.snapshot.equity, account.currency).replace("+", "")}
+                      </MonetaryValue>
+                    </span>
+                    <span className="ml-2 text-xs text-muted-foreground">
+                      {fmtCount(account.snapshot.positions.length, "open position")} · Snapshot
+                      updated {fmtSyncTime(account.lastSyncAt)}
+                    </span>
+                  </div>
+                )}
+                <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
+                  <div className="min-w-0">
+                    <label className="mb-1 block text-xs text-muted-foreground">
+                      Initial balance (anchors drawdown %)
+                    </label>
+                    <MonetaryField>
+                      <Input
+                        defaultValue={account.initialBalance || ""}
+                        placeholder="0"
+                        inputMode="decimal"
+                        onBlur={async (event) => {
+                          const value = Number(event.target.value || 0);
+                          if (value !== account.initialBalance) {
+                            await postJson(
+                              `/api/accounts/${account.id}`,
+                              { initialBalance: value },
+                              "PATCH",
+                            );
+                            refresh();
+                          }
+                        }}
+                      />
+                    </MonetaryField>
+                  </div>
+                  <div className="min-w-0">
+                    <label className="mb-1 block text-xs text-muted-foreground">
+                      Profit calculation
+                    </label>
+                    <Select
+                      value={account.profitCalcMethod}
+                      onValueChange={async (value) => {
+                        await postJson(
+                          `/api/accounts/${account.id}`,
+                          { profitCalcMethod: value },
+                          "PATCH",
+                        );
+                        refresh();
+                      }}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="fifo">FIFO</SelectItem>
+                        <SelectItem value="lifo">LIFO</SelectItem>
+                        <SelectItem value="wavg">Weighted average</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="account-row-actions flex flex-wrap gap-2">
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => open({ kind: "account", link: account })}
-                  >
-                    Link prop firm
-                  </Button>
-                )}
-              {prop?.accounts.some(
-                (x) => !x.journalAccountId && !x.archived && x.status === "active",
-              ) && (
-                <select
-                  className="block max-w-full border rounded-md bg-background p-2 text-sm"
-                  aria-label="Link existing prop record"
-                  value=""
-                  onChange={(e) => {
-                    const p = prop.accounts.find((x) => x.id === e.target.value);
-                    if (p) open({ kind: "account", account: p, link: account });
-                  }}
-                >
-                  <option value="">Link existing prop record…</option>
-                  {prop.accounts
-                    .filter((x) => !x.journalAccountId && !x.archived && x.status === "active")
-                    .map((x) => (
-                      <option key={x.id} value={x.id}>
-                        {x.firm} · {x.name}
-                      </option>
-                    ))}
-                </select>
-              )}
-              {account.snapshot && (
-                <div className="text-sm">
-                  {account.snapshot.balance !== undefined && (
-                    <div>
-                      Broker balance:{" "}
-                      <MonetaryValue>{fmtMoney(account.snapshot.balance)}</MonetaryValue>
-                    </div>
-                  )}
-                  Broker equity:{" "}
-                  <span className="tnum font-medium">
-                    <MonetaryValue>{fmtMoney(account.snapshot.equity)}</MonetaryValue>
-                  </span>
-                  <span className="ml-2 text-xs text-muted-foreground">
-                    {fmtCount(account.snapshot.positions.length, "open position")} · Snapshot
-                    updated {fmtSyncTime(account.lastSyncAt)}
-                  </span>
-                </div>
-              )}
-              <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2">
-                <div className="min-w-0">
-                  <label className="mb-1 block text-xs text-muted-foreground">
-                    Initial balance (anchors drawdown %)
-                  </label>
-                  <MonetaryField>
-                    <Input
-                      defaultValue={account.initialBalance || ""}
-                      placeholder="0"
-                      inputMode="decimal"
-                      onBlur={async (event) => {
-                        const value = Number(event.target.value || 0);
-                        if (value !== account.initialBalance) {
-                          await postJson(
-                            `/api/accounts/${account.id}`,
-                            { initialBalance: value },
-                            "PATCH",
-                          );
-                          refresh();
-                        }
-                      }}
-                    />
-                  </MonetaryField>
-                </div>
-                <div className="min-w-0">
-                  <label className="mb-1 block text-xs text-muted-foreground">
-                    Profit calculation
-                  </label>
-                  <Select
-                    value={account.profitCalcMethod}
-                    onValueChange={async (value) => {
-                      await postJson(
-                        `/api/accounts/${account.id}`,
-                        { profitCalcMethod: value },
-                        "PATCH",
-                      );
-                      refresh();
+                    onClick={async () => {
+                      if (
+                        await actions.confirm(
+                          `Clear ALL trades from "${account.name}"? The account stays.`,
+                        )
+                      ) {
+                        await action(account.id, { action: "clear" });
+                      }
                     }}
                   >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="fifo">FIFO</SelectItem>
-                      <SelectItem value="lifo">LIFO</SelectItem>
-                      <SelectItem value="wavg">Weighted average</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-              <div className="account-row-actions flex flex-wrap gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={async () => {
-                    if (
-                      await actions.confirm(
-                        `Clear ALL trades from "${account.name}"? The account stays.`,
-                      )
-                    ) {
-                      await action(account.id, { action: "clear" });
-                    }
-                  }}
-                >
-                  Clear trades
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={async () => {
-                    const others = data.accounts.filter((candidate) => candidate.id !== account.id);
-                    if (others.length === 0)
-                      return await actions.info("No other account to transfer into.");
-                    const target = await actions.input(
-                      `Transfer all data into which account?\n${others.map((candidate, index) => `${index + 1}. ${candidate.name}`).join("\n")}\n\nEnter a number:`,
-                    );
-                    const chosen = others[Number(target) - 1];
-                    if (chosen) {
-                      try {
-                        await action(account.id, { action: "transfer", toAccountId: chosen.id });
-                      } catch (error) {
-                        await actions.info(
-                          error instanceof Error ? error.message : "Transfer failed",
-                        );
+                    Clear trades
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={async () => {
+                      const others = data.accounts.filter(
+                        (candidate) => candidate.id !== account.id,
+                      );
+                      if (others.length === 0)
+                        return await actions.info("No other account to transfer into.");
+                      const target = await actions.input(
+                        `Transfer all data into which account?\n${others.map((candidate, index) => `${index + 1}. ${candidate.name}`).join("\n")}\n\nEnter a number:`,
+                      );
+                      const chosen = others[Number(target) - 1];
+                      if (chosen) {
+                        try {
+                          await action(account.id, { action: "transfer", toAccountId: chosen.id });
+                        } catch (error) {
+                          await actions.info(
+                            error instanceof Error ? error.message : "Transfer failed",
+                          );
+                        }
                       }
-                    }
-                  }}
-                >
-                  Transfer data
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+                    }}
+                  >
+                    Transfer data
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
       </div>
     </div>
   );

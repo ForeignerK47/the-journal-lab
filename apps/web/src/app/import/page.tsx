@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { Strip } from "@/components/modern12";
 import { useActions } from "@/components/action-dialog";
 
 import { Suspense, useState } from "react";
@@ -84,6 +86,7 @@ export default function ImportPage() {
 }
 
 function ImportView() {
+  const modern12 = useModern();
   const router = useRouter();
   return (
     <div>
@@ -127,6 +130,7 @@ function ImportView() {
 }
 
 function FileImport() {
+  const modern12 = useModern();
   const actions = useActions();
   const router = useRouter();
   const [accountId, setAccountId] = useState("");
@@ -346,6 +350,27 @@ function FileImport() {
 
   return (
     <div className="space-y-3">
+      {modern12 && (
+        <div className="desk12">
+          <strong>Statement import</strong>
+          <ol className="flex flex-wrap gap-3 text-xs">
+            {["Choose file", "Map columns", "Review fills", "Confirm account"].map((v, i) => (
+              <li
+                className="rounded-md px-3 py-2"
+                style={{
+                  background:
+                    i === (preview?.totals?.executions ? (accountId ? 3 : 2) : preview ? 1 : 0)
+                      ? "var(--accent)"
+                      : "var(--muted)",
+                }}
+                key={v}
+              >
+                {i + 1} · {v}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       <Card>
         <CardHeader className="flex-row flex-wrap items-center justify-between gap-2 space-y-0">
           <CardTitle>Upload a statement or export</CardTitle>

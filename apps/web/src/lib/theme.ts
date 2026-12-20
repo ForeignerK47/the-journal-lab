@@ -5,4 +5,4 @@ export const themePreference = (value: string | null): Theme =>
 
 // Runs in <head>, before the page paints. A saved light theme must not flash dark
 // while React hydrates. No OS preference override: dark is the product default.
-export const THEME_INIT_SCRIPT = `(()=>{let theme="dark";try{theme=localStorage.getItem(${JSON.stringify(THEME_KEY)})==="light"?"light":"dark"}catch{}document.documentElement.classList.toggle("dark",theme==="dark")})();`;
+export const THEME_INIT_SCRIPT = `(()=>{let theme="dark";try{theme=localStorage.getItem(${JSON.stringify(THEME_KEY)})==="light"?"light":"dark"}catch{}try{if(document.documentElement.dataset)document.documentElement.dataset.ui=localStorage.getItem("r12-ui")==="legacy"?"legacy":"modern"}catch{}document.documentElement.classList.toggle("dark",theme==="dark")})();`;

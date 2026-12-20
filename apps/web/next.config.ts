@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
+const nextConfig: NextConfig = { experimental:{cpus:2},devIndicators:false,
   output: process.env.JOURNAL_LOCAL_BUILD === "1" ? undefined : "standalone",
   transpilePackages: ["@luxalgo/journal-core", "@luxalgo/journal-importers"],
   serverExternalPackages: ["better-sqlite3"],

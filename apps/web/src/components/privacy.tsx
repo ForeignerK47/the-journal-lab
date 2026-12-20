@@ -35,6 +35,9 @@ export function PrivacyProvider({ children }: { children: ReactNode }) {
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
+  useEffect(() => {
+    document.documentElement.dataset.private = String(enabled);
+  }, [enabled]);
   const toggle = () => {
     const next = !enabled;
     setEnabled(next);

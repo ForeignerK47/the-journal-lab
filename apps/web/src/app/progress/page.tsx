@@ -1,4 +1,6 @@
 "use client";
+import { useModern } from "@/components/workspace11";
+import { RoutineGoal } from "@/components/modern12";
 import { useActions } from "@/components/action-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
 import { OptionSelect } from "@/components/ui/option-select";
@@ -23,6 +25,7 @@ export default function ProgressPage() {
   );
 }
 function Progress() {
+  const modern12 = useModern();
   const actions = useActions();
   const { data, error, refresh } = useApi<{
     rules: Routine[];
@@ -71,6 +74,7 @@ function Progress() {
           </Button>
         }
       />
+      {modern12 && <RoutineGoal completed={score?.completed ?? 0} total={score?.total ?? 0} />}
       <div className="space-y-4 p-4">
         <p className="text-sm text-muted-foreground">
           Build a repeatable trading day. Routines are tracked independently of trade filters and

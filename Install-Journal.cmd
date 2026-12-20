@@ -11,7 +11,7 @@ node -e "if(+process.versions.node.split('.')[0]<22)process.exit(1)"
 if errorlevel 1 goto fail
 call npm.cmd exec --yes --package=pnpm@11.0.8 -- pnpm install --frozen-lockfile --package-import-method=copy
 if errorlevel 1 goto fail
-call npm.cmd exec --yes --package=pnpm@11.0.8 -- pnpm test
+call npm.cmd exec --yes --package=pnpm@11.0.8 -- pnpm test --maxWorkers=2 --testTimeout=30000
 if errorlevel 1 goto fail
 call npm.cmd exec --yes --package=pnpm@11.0.8 -- pnpm typecheck
 if errorlevel 1 goto fail

@@ -44,16 +44,23 @@ export function EquityArea({
   const formatValue = (value: number) =>
     valueFormat === "percent" ? fmtPercent(value, 2) : fmtMoney(value, currency);
   if (!t) return <div style={{ height }} />;
-  const line = t.brand;
-  const top = Math.max(0, ...data.map((point) => point.cumNetPnl));
-  const bottom = Math.min(0, ...data.map((point) => point.cumNetPnl));
+  const temporal =
+    data.length > 0 &&
+    data.every((p) => /^\d{4}-\d{2}-\d{2}/.test(p.t) && Number.isFinite(Date.parse(p.t)));
+  const stamp = (v: unknown) =>
+    temporal && Number.isFinite(Number(v))
+      ? new Date(Number(v)).toISOString().slice(0, 10)
+      : String(v).slice(0, 10);
+  const line = "var(--profit)";
+  const top = data.reduce((v, p) => Math.max(v, p.cumNetPnl), 0);
+  const bottom = data.reduce((v, p) => Math.min(v, p.cumNetPnl), 0);
   const zero = top === bottom ? 100 : (top / (top - bottom)) * 100;
   return (
     <ChartFrame height={height}>
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           key={String(privateMode)}
-          data={data}
+          data={data.map(p=>({...p, stamp:temporal?Date.parse(p.t):p.t}))}
           margin={{ top: 8, right: 8, bottom: 0, left: 8 }}
         >
           <defs>
@@ -70,12 +77,14 @@ export function EquityArea({
           </defs>
           <CartesianGrid stroke={t.gridline} strokeWidth={1} vertical={false} />
           <XAxis
-            dataKey="t"
+            dataKey="stamp"
+            type={temporal ? "number" : "category"}
+            domain={temporal ? ["dataMin", "dataMax"] : undefined}
             tick={{ fill: t.inkMuted, fontSize: 11 }}
             tickLine={false}
             axisLine={{ stroke: t.baseline }}
             minTickGap={48}
-            tickFormatter={(value: string) => value.slice(0, 10)}
+            tickFormatter={stamp}
           />
           <YAxis
             tick={{ fill: t.inkMuted, fontSize: 11 }}
@@ -90,7 +99,7 @@ export function EquityArea({
           <ReferenceLine y={0} stroke={t.baseline} />
           <Tooltip
             contentStyle={tooltipStyle(t)}
-            labelFormatter={(value) => String(value).slice(0, 10)}
+            labelFormatter={stamp}
             formatter={(value) => [privateMode ? "Hidden" : formatValue(Number(value)), valueLabel]}
             cursor={{ stroke: t.inkMuted, strokeDasharray: "3 3" }}
           />

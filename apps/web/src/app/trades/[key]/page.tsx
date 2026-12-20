@@ -7,6 +7,7 @@ import { use, useEffect, useMemo, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
 
 import { FilterBar } from "@/components/filter-bar";
+import { useModern } from "@/components/workspace11";
 import { Pnl } from "@/components/pnl";
 import { MonetaryValue, MonetaryField } from "@/components/privacy";
 import { TradeMarketData } from "@/components/trade-market-data";
@@ -97,6 +98,7 @@ function TradeView({ tradeKey }: { tradeKey: string }) {
     executions: ExecutionRow[];
     timeZone: string;
   }>(`/api/trades/${encodeURIComponent(tradeKey)}`);
+  const modern12 = useModern();
   const [aiBusy, setAiBusy] = useState(false);
   const [critique, setCritique] = useState<string | null>(null);
   const [aiError, setAiError] = useState<string | null>(null);
@@ -165,13 +167,32 @@ function TradeView({ tradeKey }: { tradeKey: string }) {
     <div>
       <FilterBar title={`${trade.symbol} · ${trade.direction.toUpperCase()}`} />
       <TradeNavigation tradeKey={tradeKey} />
+      {modern12 && (
+        <div className="desk12">
+          <strong>Execution review</strong>
+          <span>{executions.length} fills</span>
+          <span>
+            Gross <Pnl value={trade.grossPnl} currency={trade.currency} />
+          </span>
+          <span>
+            Fees <Pnl value={-trade.fees} currency={trade.currency} />
+          </span>
+          <span>
+            Net <Pnl value={trade.netPnl} currency={trade.currency} />
+          </span>
+        </div>
+      )}
       <div className="grid gap-3 p-4 xl:grid-cols-3">
         <div className="min-w-0 space-y-3 xl:col-span-2">
           <Card>
             <CardContent className="flex flex-wrap items-center gap-x-8 gap-y-3 py-4">
               <div>
                 <div className="text-xs text-muted-foreground">Net P&L</div>
-                <Pnl value={trade.netPnl} className="text-2xl font-semibold" />
+                <Pnl
+                  currency={trade.currency}
+                  value={trade.netPnl}
+                  className="text-2xl font-semibold"
+                />
               </div>
               <Badge
                 variant={
@@ -181,8 +202,11 @@ function TradeView({ tradeKey }: { tradeKey: string }) {
               >
                 {trade.status.toUpperCase()}
               </Badge>
-              <Meta label="Gross" value={fmtMoney(trade.grossPnl)} monetary />
-              <Meta label="Fees" value={fmtMoney(trade.fees)} monetary />
+              <Meta
+                label="Gross"
+                value={<Pnl value={trade.grossPnl} currency={trade.currency} />}
+              />
+              <Meta label="Fees" value={<Pnl value={-trade.fees} currency={trade.currency} />} />
               <Meta
                 label={usesLots(trade) ? "Lot size" : "Quantity"}
                 value={lotSize(trade.quantity)}
@@ -249,7 +273,7 @@ function TradeView({ tradeKey }: { tradeKey: string }) {
                           {formatTimestamp(execution.executedAt, timeZone)}
                         </TableCell>
                         <TableCell>
-                          <span className={execution.side === "buy" ? "text-profit" : "text-loss"}>
+                          <span className="text-muted-foreground">
                             {execution.side === "buy" ? "▲ BUY" : "▼ SELL"}
                           </span>
                         </TableCell>
@@ -258,7 +282,7 @@ function TradeView({ tradeKey }: { tradeKey: string }) {
                           <MonetaryValue>{fmtNumber(execution.price)}</MonetaryValue>
                         </TableCell>
                         <TableCell className="tnum text-muted-foreground">
-                          <MonetaryValue>{fmtMoney(execution.fee)}</MonetaryValue>
+                          <Pnl value={-execution.fee} currency={trade.currency} />
                         </TableCell>
                       </TableRow>
                     ))}
@@ -306,7 +330,7 @@ function Meta({
   monetary = false,
 }: {
   label: string;
-  value: string;
+  value: React.ReactNode;
   monetary?: boolean;
 }) {
   return (

@@ -10,6 +10,7 @@ import {
   YAxis,
   ReferenceLine,
 } from "recharts";
+import { Pnl } from "./pnl";
 import { Card, CardContent } from "./ui/card";
 import { useVizTokens, tooltipStyle } from "./charts/tokens";
 import { cashSummary, currencyDigits, propMoney } from "@/lib/prop-firms";
@@ -24,7 +25,14 @@ export function PropCashSummary({
   currency: string;
   privacy: boolean;
 }) {
-  const money = (value: number) => (privacy ? "••••" : currency ? propMoney(value, currency) : "—");
+  const money = (value: number) =>
+    privacy ? (
+      "••••"
+    ) : currency ? (
+      <Pnl value={value / 10 ** currencyDigits(currency)} currency={currency} />
+    ) : (
+      "—"
+    );
   return (
     <div className="grid gap-3 md:grid-cols-3">
       <Card>
@@ -34,7 +42,7 @@ export function PropCashSummary({
             Money spent
           </p>
           <p className="mt-3 break-words text-3xl font-semibold tracking-tight tabular-nums">
-            {money(summary.spent)}
+            {money(-summary.spent)}
           </p>
           <p className="mt-3 text-xs text-muted-foreground">
             All fees, subscriptions and other costs
@@ -44,7 +52,7 @@ export function PropCashSummary({
               Refunded <span className="text-foreground">{money(summary.refunds)}</span>
             </span>
             <span className="text-muted-foreground">
-              Net cost <span className="text-foreground">{money(summary.netSpend)}</span>
+              Net cost <span className="text-foreground">{money(-summary.netSpend)}</span>
             </span>
           </div>
         </CardContent>

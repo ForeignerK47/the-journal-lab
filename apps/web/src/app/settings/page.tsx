@@ -1,4 +1,5 @@
 "use client";
+import { Appearance } from "@/components/theme";
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import {
@@ -26,6 +27,12 @@ import { OptionSelect } from "@/components/ui/option-select";
 import { cn } from "@/lib/utils";
 
 const sections = [
+  {
+    id: "appearance",
+    label: "Appearance",
+    icon: SlidersHorizontal,
+    description: "Choose your interface and colour mode.",
+  },
   {
     id: "general",
     label: "General",
@@ -198,6 +205,7 @@ function Settings() {
                     </CardContent>
                   </Card>
                 )}
+                {id === "appearance" && <Appearance />}
                 {id === "general" && <TimeZoneSettings />}
                 {id === "trading" && (
                   <>
