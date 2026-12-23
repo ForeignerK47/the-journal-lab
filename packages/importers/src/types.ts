@@ -21,7 +21,7 @@ export interface ImportedExecution {
   /**
    * The quantity a broker reported for a fill the journal keeps only in part,
    * because the rest closed a position opened before the broker's history.
-   * The content hash uses it, so the fill still deduplicates on later syncs.
+   * The content hash uses it, so the fill still deduplicates on later imports.
    */
   hashQuantity?: number;
   /** Untrusted export labels are resolved to saved source IDs by the import review. */

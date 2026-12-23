@@ -1,13 +1,6 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = { experimental:{cpus:2},devIndicators:false,
-  output: process.env.JOURNAL_LOCAL_BUILD === "1" ? undefined : "standalone",
+export default {
+  output: "export",
+  experimental: { cpus: 2 },
+  devIndicators: false,
   transpilePackages: ["@luxalgo/journal-core", "@luxalgo/journal-importers"],
-  serverExternalPackages: ["better-sqlite3"],
-  // Runtime journal files belong on the user's disk, never in a deployable bundle.
-  outputFileTracingExcludes: {
-    "/*": ["./data/**/*", "../../outputs/**/*", "../../.runtime-backup*/**/*"],
-  },
 };
-
-export default nextConfig;

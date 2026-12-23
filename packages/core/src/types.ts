@@ -1,15 +1,15 @@
 /**
  * The journal's domain model.
  *
- * An `Execution` is a single fill — the atomic fact. Executions come from broker
- * sync (@luxalgo/broker-sdk), statement imports, or manual entry, and are never
+ * An `Execution` is a single fill — the atomic fact. Executions come from
+ * statement imports, or manual entry, and are never
  * mutated by analytics. A `RoundTrip` is a position cycle (flat → flat) derived
  * from executions; every metric in the journal is computed from round trips.
  */
 
 export type AssetClass = "equity" | "option" | "futures" | "forex" | "crypto" | "cfd" | "other";
 
-export type ExecutionSource = "sync" | "import" | "manual";
+export type ExecutionSource = "import" | "manual";
 
 /** Source identity and reported facts carried by statement importers. */
 export interface ImportMetadata {
@@ -86,7 +86,7 @@ export interface RoundTrip {
   /**
    * Stable key that survives rebuilds: `accountId|symbol|direction|openedAt`.
    * User annotations (notes, tags, ratings) anchor to this key so re-imports
-   * and re-syncs never orphan them.
+   * and edits never orphan them.
    */
   key: string;
   accountId: string;

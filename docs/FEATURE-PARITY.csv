@@ -1,0 +1,399 @@
+ID,Original feature,Area,Historical source anchor,Cloud status,Scope or remaining gap,Verification
+JL001,Show balance and equity,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL002,Show overall balance less initial,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL003,Show floating result,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL004,Show daily deal cash plus floating,Risk management,apps/web/src/app/risk/page.tsx:368,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL005,Show commissions paid today,Risk management,apps/web/src/app/risk/page.tsx:368,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL006,Show connection freshness,Risk management,apps/web/src/app/risk/page.tsx:368,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL007,Suppress stale projections,Risk management,apps/web/src/app/risk/page.tsx:368,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL008,Select one ticket,Risk management,apps/web/src/app/risk/page.tsx:368,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL009,Select all tickets,Risk management,apps/web/src/app/risk/page.tsx:368,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL010,Expand selection by symbol,Risk management,apps/web/src/app/risk/page.tsx:368,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL011,Show lots remaining and side,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL012,Show open time and quote,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL013,Show paid commission per position,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL014,Show projected net at SL and TP,Risk management,apps/web/src/app/risk/page.tsx:368,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL015,Show signed pip distances,Risk management,apps/web/src/app/risk/page.tsx:368,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL016,Compute weighted basket stop,Risk management,apps/web/src/lib/position-levels.ts:19,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL017,Compute combined target,Risk management,apps/web/src/lib/position-levels.ts:19,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL018,Round break-even with paid commissions,Risk management,apps/web/src/lib/position-levels.ts:19,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL019,Reject mixed symbols or directions,Risk management,apps/web/src/lib/position-levels.ts:19,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL020,Reject missing tick information,Risk management,apps/web/src/lib/position-levels.ts:19,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL021,Reject a level beyond market,Risk management,apps/web/src/lib/position-levels.ts:19,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL022,Change SL or TP by price,Risk management,apps/web/src/app/risk/page.tsx:451,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL023,Edit by currency,Risk management,apps/web/src/app/risk/page.tsx:451,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL024,Set break-even,Risk management,apps/web/src/app/risk/page.tsx:451,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL025,Close by lots,Risk management,apps/web/src/app/risk/page.tsx:451,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL026,Close by percent,Risk management,apps/web/src/app/risk/page.tsx:451,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL027,Full close,Risk management,apps/web/src/app/risk/page.tsx:451,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL028,Review before submission,Risk management,apps/web/src/app/risk/page.tsx:451,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL029,Track rejection and acknowledgement,Risk management,apps/web/src/app/risk/page.tsx:451,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL030,Convert percent of starting funds,Risk management,apps/web/src/app/risk/page.tsx:62,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL031,Save profit target,Risk management,apps/web/src/app/risk/page.tsx:62,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL032,Save loss limit,Risk management,apps/web/src/app/risk/page.tsx:62,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL033,Disable limits at zero,Risk management,apps/web/src/app/risk/page.tsx:62,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL034,Require auto-close confirmation,Risk management,apps/web/src/app/risk/page.tsx:62,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL035,Wait for EA acknowledgement,Risk management,apps/web/src/app/risk/page.tsx:62,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL036,Display hit and remaining amounts,Risk management,apps/web/src/app/risk/page.tsx:62,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL037,Account-specific drawdown basis,Risk management,apps/web/src/app/risk/page.tsx:174,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL038,Daily reset and timezone,Risk management,apps/web/src/app/risk/page.tsx:174,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL039,Minimum trading days,Risk management,apps/web/src/app/risk/page.tsx:174,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL040,Best-day cap,Risk management,apps/web/src/app/risk/page.tsx:174,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL041,Lock floor after profit trigger,Risk management,apps/web/src/app/risk/page.tsx:174,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL042,Separate daily and overall trailing,Risk management,apps/web/src/app/risk/page.tsx:174,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL043,Gain-based qualifying days,Risk management,apps/web/src/app/risk/page.tsx:174,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL044,Prior high and reset corrections,Risk management,apps/web/src/app/risk/page.tsx:174,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL045,Drag risk cards per account,Risk management,apps/web/src/app/risk/cards.tsx:68,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL046,Keyboard reorder risk cards,Risk management,apps/web/src/app/risk/cards.tsx:68,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL047,Remember card order,Risk management,apps/web/src/app/risk/cards.tsx:68,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL048,Monitor daily target on tick,Risk management,bridges/mt5/JournalLabSync.mq5:284,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL049,Execute broker modifications,Risk management,bridges/mt5/JournalLabSync.mq5:284,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL050,Share session with terminal,Risk management,bridges/mt5/JournalLabSync.mq5:284,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL051,Expire stale permissions,Risk management,bridges/mt5/JournalLabSync.mq5:284,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL052,Select individual trades,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL053,Toggle visible page,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL054,Select matching trades,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL055,Clear selection,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL056,Summarise selection,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL057,Sort columns,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL058,Paginate rows,Trades,apps/web/src/app/trades/page.tsx:67,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL059,Choose columns,Trades,apps/web/src/app/trades/page.tsx:67,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL060,Search trade history,Trades,apps/web/src/app/trades/page.tsx:67,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL061,Mark reviewed,Trades,apps/web/src/app/api/trades/bulk/route.ts:14,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL062,Mark unreviewed,Trades,apps/web/src/app/api/trades/bulk/route.ts:14,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL063,Add tag,Trades,apps/web/src/app/api/trades/bulk/route.ts:14,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL064,Remove tag,Trades,apps/web/src/app/api/trades/bulk/route.ts:14,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL065,Change playbook,Trades,apps/web/src/app/api/trades/bulk/route.ts:14,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL066,Delete related executions,Trades,apps/web/src/app/api/trades/bulk/route.ts:14,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL067,Add trade notes,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL068,Set strategy and tags,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL069,View initial risk levels,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL070,Inspect fees and return,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL071,Inspect screenshots,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Blocked by external requirement,Supabase Auth or Storage needs staging verification,Not verified
+JL072,Rate trade,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL073,Record mistakes,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL074,Check strategy rules,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL075,Mark review complete,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL076,Navigate previous or next trade,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL077,Inspect fill timeline,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL078,Inspect level changes,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL079,Delete single trade,Trades,apps/web/src/app/trades/[key]/page.tsx:88,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL080,Enter account and symbol,Trades,apps/web/src/components/manual-trade-entry.tsx:28,Replaced with cloud equivalent,Verify hosted session and cross-device use,Browser test with local transport and PostgreSQL
+JL081,Enter prices and quantity,Trades,apps/web/src/components/manual-trade-entry.tsx:28,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL082,Enter transaction costs,Trades,apps/web/src/components/manual-trade-entry.tsx:28,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL083,Save fills,Trades,apps/web/src/components/manual-trade-entry.tsx:28,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL084,Retrieve historical bars,Trades,apps/web/src/components/trade-market-data.tsx:26,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL085,Save market estimates,Trades,apps/web/src/components/trade-market-data.tsx:26,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL086,Replay trade chart,Trades,apps/web/src/components/trade-market-data.tsx:26,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL087,Resolve scoped trade order,Trades,apps/web/src/components/trade-navigation.tsx:25,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL088,Filter by accounts,Reports,packages/core/src/analysis.ts:111,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL089,Filter by from,Reports,packages/core/src/analysis.ts:112,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL090,Filter by to,Reports,packages/core/src/analysis.ts:112,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL091,Filter by symbol,Reports,packages/core/src/analysis.ts:116,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL092,Filter by excludeSymbol,Reports,packages/core/src/analysis.ts:117,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL093,Filter by tag,Reports,packages/core/src/analysis.ts:118,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL094,Filter by mistake,Reports,packages/core/src/analysis.ts:119,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL095,Filter by playbookId,Reports,packages/core/src/analysis.ts:120,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL096,Filter by direction,Reports,packages/core/src/analysis.ts:121,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL097,Filter by status,Reports,packages/core/src/analysis.ts:122,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL098,Filter by assetClass,Reports,packages/core/src/analysis.ts:124,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL099,Filter by reviewed,Reports,packages/core/src/analysis.ts:125,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL100,Filter by ratingMin,Reports,packages/core/src/analysis.ts:127,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL101,Filter by ratingMax,Reports,packages/core/src/analysis.ts:127,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL102,Filter by quantityMin,Reports,packages/core/src/analysis.ts:128,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL103,Filter by quantityMax,Reports,packages/core/src/analysis.ts:128,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL104,Filter by entryMin,Reports,packages/core/src/analysis.ts:129,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL105,Filter by entryMax,Reports,packages/core/src/analysis.ts:129,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL106,Filter by exitMin,Reports,packages/core/src/analysis.ts:130,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL107,Filter by exitMax,Reports,packages/core/src/analysis.ts:130,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL108,Filter by durationMin,Reports,packages/core/src/analysis.ts:131,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL109,Filter by durationMax,Reports,packages/core/src/analysis.ts:131,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL110,Filter by rMin,Reports,packages/core/src/analysis.ts:132,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL111,Filter by rMax,Reports,packages/core/src/analysis.ts:132,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL112,Filter by plannedRMin,Reports,packages/core/src/analysis.ts:133,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL113,Filter by plannedRMax,Reports,packages/core/src/analysis.ts:133,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL114,Filter by pnlMin,Reports,packages/core/src/analysis.ts:134,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL115,Filter by pnlMax,Reports,packages/core/src/analysis.ts:134,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL116,Filter by weekdays,Reports,packages/core/src/analysis.ts:137,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL117,Filter by entryAfter,Reports,packages/core/src/analysis.ts:142,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL118,Filter by entryBefore,Reports,packages/core/src/analysis.ts:142,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL119,Filter by exitAfter,Reports,packages/core/src/analysis.ts:143,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL120,Filter by exitBefore,Reports,packages/core/src/analysis.ts:143,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL121,Group by Symbol,Reports,packages/core/src/analysis.ts:172,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL122,Group by Strategy,Reports,packages/core/src/analysis.ts:172,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL123,Group by Tag,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL124,Group by Mistake,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL125,Group by Direction,Reports,packages/core/src/analysis.ts:172,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL126,Group by Asset class,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL127,Group by Weekday,Reports,packages/core/src/analysis.ts:172,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL128,Group by Month,Reports,packages/core/src/analysis.ts:172,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL129,Group by Entry hour,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL130,Group by Exit hour,Reports,packages/core/src/analysis.ts:172,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL131,Group by Entry · 15 minutes,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL132,Group by Exit · 15 minutes,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL133,Group by Holding time,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL134,Group by Position size,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL135,Group by Entry price,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL136,Group by Exit price,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL137,Group by Realized R,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL138,Group by Planned R,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL139,Group by Outcome,Reports,packages/core/src/analysis.ts:172,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL140,Nest a secondary group,Reports,apps/web/src/app/reports/page.tsx:259,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL141,Drill down to trades,Reports,apps/web/src/app/reports/page.tsx:259,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL142,Save grouping,Reports,apps/web/src/app/reports/page.tsx:259,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL143,Compare filtered cohorts,Reports,apps/web/src/app/reports/page.tsx:259,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL144,Overview report,Reports,apps/web/src/components/report-overview.tsx:26,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL145,Explore scatter axes,Reports,apps/web/src/components/trade-explorer.tsx:10,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL146,Rolling trends,Reports,apps/web/src/components/performance-trends.tsx:1,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL147,Aggregate checklist adherence,Reports,apps/web/src/components/adherence-report.tsx:25,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL148,Export review documents,Reports,apps/web/src/lib/export-review.ts:16,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL149,Ask Journal,Reports,apps/web/src/components/ask-journal.tsx:21,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL150,Net P&L widget,Dashboard,apps/web/src/app/page.tsx:233,Replaced with cloud equivalent,Verify hosted session and cross-device use,Browser test with local transport and PostgreSQL
+JL151,Trade win % widget,Dashboard,apps/web/src/app/page.tsx:273,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL152,Profit factor widget,Dashboard,apps/web/src/app/page.tsx:296,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL153,Day win % widget,Dashboard,apps/web/src/app/page.tsx:323,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL154,Avg win / loss widget,Dashboard,apps/web/src/app/page.tsx:344,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL155,Edge Score widget,Dashboard,apps/web/src/app/page.tsx:397,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL156,Cumulative P&L widget,Dashboard,apps/web/src/app/page.tsx:442,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL157,Daily P&L widget,Dashboard,apps/web/src/app/page.tsx:468,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL158,Calendar widget,Dashboard,apps/web/src/app/page.tsx:492,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL159,Activity widget,Dashboard,apps/web/src/app/page.tsx:524,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL160,Max drawdown widget,Dashboard,apps/web/src/app/page.tsx:602,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL161,Streaks widget,Dashboard,apps/web/src/app/page.tsx:628,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL162,Expectancy / trade widget,Dashboard,apps/web/src/app/page.tsx:655,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL163,Avg duration widget,Dashboard,apps/web/src/app/page.tsx:686,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL164,Best / worst day widget,Dashboard,apps/web/src/app/page.tsx:707,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL165,Trade time performance widget,Dashboard,apps/web/src/app/page.tsx:746,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL166,Drag dashboard widget,Dashboard,apps/web/src/components/dashboard-layout.tsx:100,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL167,Resize widget,Dashboard,apps/web/src/components/dashboard-layout.tsx:100,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL168,Hide widget,Dashboard,apps/web/src/components/dashboard-layout.tsx:100,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL169,Restore widget,Dashboard,apps/web/src/components/dashboard-layout.tsx:100,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL170,Save layout,Dashboard,apps/web/src/components/dashboard-layout.tsx:100,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL171,Calculate netPnl,Dashboard,packages/core/src/metrics.ts:122,Replaced with cloud equivalent,Verify hosted session and cross-device use,Browser test with local transport and PostgreSQL
+JL172,Calculate winRate,Dashboard,packages/core/src/metrics.ts:125,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL173,Calculate dayWinRate,Dashboard,packages/core/src/metrics.ts:126,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL174,Calculate grossProfit,Dashboard,packages/core/src/metrics.ts:63,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL175,Calculate grossLoss,Dashboard,packages/core/src/metrics.ts:63,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL176,Calculate profitFactor,Dashboard,packages/core/src/metrics.ts:128,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Database fixture
+JL177,Calculate expectancy,Dashboard,packages/core/src/metrics.ts:133,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL178,Calculate avgWin,Dashboard,packages/core/src/metrics.ts:130,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL179,Calculate avgLoss,Dashboard,packages/core/src/metrics.ts:131,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL180,Calculate maxDrawdown,Dashboard,packages/core/src/metrics.ts:143,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Database fixture
+JL181,Calculate recoveryFactor,Dashboard,packages/core/src/metrics.ts:145,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL182,Calculate maxWinStreak,Dashboard,packages/core/src/metrics.ts:136,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL183,Calculate maxLossStreak,Dashboard,packages/core/src/metrics.ts:137,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL184,Compute six-component Edge Score v2,Dashboard,packages/core/src/edge-score.ts:59,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL185,Calculate return on entry notional,Dashboard,packages/core/src/returns.ts:12,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL186,Create linked manual account,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL187,Create linked MT5 account,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL188,Create file account,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL189,Link existing account,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL190,Assign custom firm,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL191,Set phase and dates,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL192,Attach initial expense,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL193,Record previous attempt,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL194,Move to next phase,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL195,Record attempt outcome,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL196,Archive tracker,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL197,Edit with reason,Prop firms,apps/web/src/components/prop-firm-forms.tsx:205,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL198,2-Step Plus,Prop firms,apps/web/src/lib/ftm.ts:88,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL199,2-Step Plus add-on,Prop firms,apps/web/src/lib/ftm.ts:88,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL200,1-Step Nitro,Prop firms,apps/web/src/lib/ftm.ts:88,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL201,Instant Standard,Prop firms,apps/web/src/lib/ftm.ts:88,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL202,Instant Pro,Prop firms,apps/web/src/lib/ftm.ts:88,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL203,Instant Plus,Prop firms,apps/web/src/lib/ftm.ts:88,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL204,Shield exceptions,Prop firms,apps/web/src/lib/ftm.ts:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL205,Best-day consistency,Prop firms,apps/web/src/lib/ftm.ts:88,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL206,Qualifying days,Prop firms,apps/web/src/lib/ftm.ts:88,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL207,Session close at 17 ET,Prop firms,apps/web/src/lib/ftm.ts:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL208,Historical peak adjustment,Prop firms,apps/web/src/lib/ftm.ts:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL209,Reset anchor,Prop firms,apps/web/src/lib/ftm.ts:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL210,Prior short winners,Prop firms,apps/web/src/lib/ftm.ts:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL211,Reward cycle adjustment,Prop firms,apps/web/src/lib/ftm.ts:88,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL212,Log evaluation expense,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL213,Log activation fee,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL214,Record payout request,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL215,Record settlement,Prop firms,apps/web/src/components/prop-firm-forms.tsx:841,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL216,Reject payout,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL217,Cancel payout,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL218,Review cash history,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL219,Record refund,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL220,Edit expense,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL221,Void expense,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL222,Track previous payments,Prop firms,apps/web/src/components/prop-firm-forms.tsx:672,Partially implemented,Manual account rules and single cash entries only. No automatic phase or settlement engine.,Not verified
+JL223,Record multiple receipts,Prop firms,apps/web/src/components/prop-firm-forms.tsx:841,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL224,Reconcile payout split and fees,Prop firms,apps/web/src/components/prop-firm-forms.tsx:841,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL225,Import prop records from CSV,Prop firms,apps/web/src/server/prop-csv.ts:16,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL226,Export prop records to CSV,Prop firms,apps/web/src/components/prop-firm-tracker.tsx:43,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL227,Review audit trail,Prop firms,apps/web/src/components/prop-firm-tracker.tsx:78,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL228,Permanent tracker removal,Prop firms,apps/web/src/components/prop-firm-tracker.tsx:78,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL229,Create manual account,Accounts,apps/web/src/app/accounts/page.tsx:49,Replaced with cloud equivalent,Verify hosted session and cross-device use,Browser test with local transport and PostgreSQL
+JL230,Create MT5 account,Accounts,apps/web/src/app/accounts/page.tsx:49,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL231,Create import account,Accounts,apps/web/src/app/accounts/page.tsx:49,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL232,Edit starting funds,Accounts,apps/web/src/app/accounts/page.tsx:49,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL233,Edit name and timezone,Accounts,apps/web/src/app/accounts/page.tsx:49,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL234,Archive account,Accounts,apps/web/src/app/accounts/page.tsx:49,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL235,Unarchive account,Accounts,apps/web/src/app/accounts/page.tsx:49,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL236,Clear account data,Accounts,apps/web/src/app/accounts/page.tsx:49,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL237,Remove account,Accounts,apps/web/src/app/accounts/page.tsx:49,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL238,Switch FIFO LIFO or weighted basis,Accounts,packages/core/src/round-trips.ts:161,Partially implemented,Per-position matching method only,Closed execution fixture
+JL239,Transfer account data,Accounts,apps/web/src/app/api/accounts/[id]/actions/route.ts:44,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL240,Link standalone tracker,Accounts,apps/web/src/server/prop-firms.ts:145,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL241,Create dummy connection,Accounts,apps/web/src/components/mt5-connections.tsx:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL242,Rotate token,Accounts,apps/web/src/components/mt5-connections.tsx:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL243,Revoke token,Accounts,apps/web/src/components/mt5-connections.tsx:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL244,Request full sync,Accounts,apps/web/src/components/mt5-connections.tsx:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL245,Correct historical timezone,Accounts,apps/web/src/components/mt5-connections.tsx:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL246,Show sync status,Accounts,apps/web/src/components/mt5-connections.tsx:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL247,Authenticate EA,Accounts,apps/web/src/app/api/mt5-sync/route.ts:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL248,Synchronise broker deals,Accounts,apps/web/src/app/api/mt5-sync/route.ts:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL249,Rebuild MT5 snapshots,Accounts,apps/web/src/app/api/mt5-sync/route.ts:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL250,Reconcile level history,Accounts,apps/web/src/app/api/mt5-sync/route.ts:18,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL251,Create routine,Progress,apps/web/src/app/progress/page.tsx:18,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL252,Select applicable weekdays,Progress,apps/web/src/app/progress/page.tsx:18,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL253,Choose review date,Progress,apps/web/src/app/progress/page.tsx:18,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL254,Check completion,Progress,apps/web/src/app/progress/page.tsx:18,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL255,Archive routine,Progress,apps/web/src/app/progress/page.tsx:18,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL256,Export progress review,Progress,apps/web/src/app/progress/page.tsx:103,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL257,Compute scheduled daily score,Progress,apps/web/src/lib/progress.ts:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL258,Exclude archived and future rules,Progress,apps/web/src/lib/progress.ts:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL259,Review 13 weeks of routine history,Progress,apps/web/src/app/progress/page.tsx:18,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL260,Create note,Notebook,apps/web/src/app/notebook/page.tsx:34,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL261,Edit title and text,Notebook,apps/web/src/app/notebook/page.tsx:34,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL262,Delete note,Notebook,apps/web/src/app/notebook/page.tsx:34,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL263,Move between folders,Notebook,apps/web/src/app/notebook/page.tsx:34,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL264,Search notes,Notebook,apps/web/src/app/notebook/page.tsx:34,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL265,Track modification dates,Notebook,apps/web/src/app/notebook/page.tsx:34,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL266,Create folder,Notebook,apps/web/src/app/notebook/page.tsx:34,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL267,Browse folder,Notebook,apps/web/src/app/notebook/page.tsx:34,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL268,Delete folder and reassign notes,Notebook,apps/web/src/app/notebook/page.tsx:34,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL269,Rich text formatting,Notebook,apps/web/src/components/rich-editor.tsx:62,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL270,Template insertion,Notebook,apps/web/src/components/rich-editor.tsx:207,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL271,Embedded trading references,Notebook,apps/web/src/lib/trade-links.ts:16,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL272,Create playbook,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL273,Edit playbook,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL274,Delete playbook,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL275,Name strategy,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL276,Set rule order,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL277,Assign checklist to trade,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL278,Review assigned trades,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL279,Track adherence,Playbooks,apps/web/src/app/playbooks/page.tsx:23,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL280,Create opportunity,Missed trades,apps/web/src/app/missed/page.tsx:40,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL281,Edit planned levels,Missed trades,apps/web/src/app/missed/page.tsx:40,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL282,Assign strategy,Missed trades,apps/web/src/app/missed/page.tsx:40,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL283,Enter observation time,Missed trades,apps/web/src/app/missed/page.tsx:40,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL284,Add review notes,Missed trades,apps/web/src/app/missed/page.tsx:40,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL285,Archive setup,Missed trades,apps/web/src/app/missed/page.tsx:40,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL286,Restore setup,Missed trades,apps/web/src/app/missed/page.tsx:40,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL287,Import TradeZella,Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL288,Import Tradervue,Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL289,Import TradingView (paper history),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL290,Import MetaTrader 4 (HTML statement),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL291,Import Interactive Brokers (activity CSV),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL292,Import Interactive Brokers (Flex Query),Import,packages/importers/src/detect.ts:25,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL293,Import Interactive Brokers (Flex XML),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL294,Import ThinkorSwim / Schwab (statement),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL295,Import NinjaTrader,Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL296,Import Tradovate,Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL297,Import TopstepX,Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL298,"Import Webull (orders, both variants)",Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL299,Import DAS Trader Pro,Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL300,Import MetaTrader 5 (deals report),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL301,Import TradingView (strategy list),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL302,Import XTB xStation (account `.xlsx`),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL303,Import Hyperliquid (trade history),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL304,Import Generic (column mapper),Import,packages/importers/src/detect.ts:25,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL305,Choose source,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL306,Configure column mapping,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL307,Preview duplicates,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL308,Review validation errors,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL309,Confirm imported records,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL310,Check import history,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL311,Choose source timezone,Import,apps/web/src/app/import/page.tsx:78,Partially implemented,Manual mapping or statement parser only. Verify format coverage and rejection paths.,Not verified
+JL312,Preview AI PDF parsing,Import,apps/web/src/app/import/page.tsx:78,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL313,Sync broker connector,Import,apps/web/src/app/import/page.tsx:78,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL314,Process private PDF remotely,Import,apps/web/src/app/import/page.tsx:78,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL315,Month navigation,Calendar,apps/web/src/app/calendar/page.tsx:17,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL316,Day preview,Calendar,apps/web/src/app/calendar/page.tsx:17,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL317,Daily monetary total,Calendar,apps/web/src/app/calendar/page.tsx:17,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL318,Trade counts,Calendar,apps/web/src/app/calendar/page.tsx:17,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL319,Open journal from day,Calendar,apps/web/src/app/calendar/page.tsx:17,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL320,Review calendar insights,Calendar,apps/web/src/app/calendar/page.tsx:17,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL321,Daily chart detail,Calendar,apps/web/src/lib/calendar-insights.ts:102,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL322,Choose date,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL323,Navigate days,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL324,Retain draft,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL325,Show linked trades,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL326,Review journal history,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL327,Export daily review,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL328,Generate AI recap,Daily journal,apps/web/src/app/journal/[date]/page.tsx:45,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL329,Attach screenshots,Daily journal,apps/web/src/components/attachments.tsx:8,Blocked by external requirement,Supabase Auth or Storage needs staging verification,Not verified
+JL330,Delete attachment,Daily journal,apps/web/src/components/attachments.tsx:8,Blocked by external requirement,Supabase Auth or Storage needs staging verification,Not verified
+JL331,Manage persistent media,Daily journal,apps/web/src/components/attachments.tsx:8,Blocked by external requirement,Supabase Auth or Storage needs staging verification,Not verified
+JL332,Record voice note,Daily journal,apps/web/src/components/voice-note.tsx:10,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL333,Display timezone,Settings,apps/web/src/app/settings/page.tsx:81,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL334,Default import timezone,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL335,Contract multipliers,Settings,apps/web/src/app/settings/page.tsx:81,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL336,Breakeven mode,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL337,Fee defaults,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL338,Risk defaults,Settings,apps/web/src/app/settings/page.tsx:81,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL339,Reporting currency,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL340,Manual exchange rates,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL341,Choose provider,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL342,Choose dataset,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL343,Map symbol,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL344,Preview connection failure,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL345,Import market CSV,Settings,apps/web/src/lib/market-csv.ts:6,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL346,Choose AI provider,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL347,Set model and base URL,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL348,Configure key,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL349,Test connection,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL350,Switch AI feature access,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL351,Export JSON,Settings,apps/web/src/app/settings/page.tsx:81,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL352,Export trade CSV,Settings,apps/web/src/app/settings/page.tsx:81,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL353,Review backup history,Settings,apps/web/src/app/settings/page.tsx:81,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL354,View update,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL355,Confirm installation,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL356,Create SQLite snapshots,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL357,Restore real backup,Settings,apps/web/src/app/settings/page.tsx:81,Partially implemented,Empty-target JSON restore only. Files separate.,Database fixture
+JL358,Secure credential encryption,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL359,Fetch real market data,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL360,Run AI provider,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL361,Install real update,Settings,apps/web/src/app/settings/page.tsx:81,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL362,Open 14 destinations,Shared shell,apps/web/src/components/shell.tsx:93,Replaced with cloud equivalent,Verify hosted session and cross-device use,Browser test with local transport and PostgreSQL
+JL363,Toggle dark mode,Shared shell,apps/web/src/components/shell.tsx:93,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL364,Collapse navigation,Shared shell,apps/web/src/components/shell.tsx:93,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL365,Apply privacy mask,Shared shell,apps/web/src/components/shell.tsx:93,Replaced with cloud equivalent,Verify hosted session and cross-device use,Browser test with local transport and PostgreSQL
+JL366,Select accounts,Shared shell,apps/web/src/components/shell.tsx:93,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL367,Apply filters,Shared shell,apps/web/src/components/shell.tsx:93,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL368,Authenticate local sign-in,Shared shell,apps/web/src/app/api/auth/route.ts:5,Blocked by external requirement,Supabase Auth or Storage needs staging verification,Not verified
+JL369,Request trade critique,Trades,apps/web/src/app/api/ai/critique/route.ts:1,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL370,Find a trade for an inline reference,Notebook,apps/web/src/app/api/trades/lookup/route.ts:6,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL371,Seed a demo account on demand,Settings,apps/web/src/app/api/demo/route.ts:1,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL372,Transfer annotations to destination,Accounts,apps/web/src/app/api/accounts/[id]/actions/route.ts:84,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL373,Retain cash history when linking a tracker,Prop firms,apps/web/src/server/prop-firms.ts:266,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL374,Reject misaligned or duplicate candles,Settings,apps/web/src/lib/market-csv.ts:95,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL375,Attribute profit per partial exit,Trades,packages/core/src/round-trips.ts:46,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL376,Deposit separate from trading results,Accounts,apps/web/src/lib/ftm.ts:118,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Database fixture
+JL377,Withdrawal separate from trading results,Accounts,apps/web/src/lib/ftm.ts:118,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not individually tested
+JL378,Outstanding payout after partial receipt,Prop firms,apps/web/src/lib/prop-firms.ts:221,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL379,Dashboard full history refresh,Settings,apps/web/src/components/dashboard-history.tsx:7,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL380,Recover from lost MT5 access,Accounts,apps/web/src/components/mt5-connections.tsx:170,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL381,Gain threshold for qualifying days,Risk management,apps/web/src/lib/account-rules.ts:40,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL382,Search saved layout presets,Dashboard,apps/web/src/components/dashboard-saved-layouts.tsx:35,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL383,Relative underwater curve,Dashboard,packages/core/src/equity.ts:98,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL384,Average realised R for trades with risk,Reports,packages/core/src/metrics.ts:113,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL385,New York session changeover,Risk management,apps/web/src/lib/ftm.ts:85,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL386,Keep selected archived accounts visible,Shared shell,apps/web/src/components/account-selector.tsx:1,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL387,Dated progress review,Progress,apps/web/src/app/progress/page.tsx:96,Partially implemented,Shared form or summary only. Validate individual controls and exceptions in staging.,Not verified
+JL388,Calendar running P&L by trade,Calendar,apps/web/src/lib/calendar-insights.ts:102,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL389,Restrict adjacent trades to current account,Trades,apps/web/src/components/trade-navigation.tsx:29,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL390,Renewal amount and renewal date validation,Prop firms,apps/web/src/server/prop-firms.ts:184,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL391,Keep linked phase and cash dates consistent,Prop firms,apps/web/src/server/prop-firms.ts:266,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL392,Void and restore a payout receipt,Prop firms,apps/web/src/server/prop-firms.ts:585,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL393,Restore a voided expense,Prop firms,apps/web/src/server/prop-firms.ts:544,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL394,Keyboard dictation fallback,Daily journal,apps/web/src/components/voice-note.tsx:120,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL395,PDF attachment signature check,Daily journal,apps/web/src/lib/attachment-validation.ts:2,Missing,No equivalent workflow verified in cloud branch,Not verified
+JL396,Broker UTC offset field,Settings,apps/web/src/components/mt5-connections.tsx:93,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL397,Copy connection token,Settings,apps/web/src/components/mt5-connections.tsx:116,Intentionally removed,"Desktop, provider, sample data or preset-specific dependency excluded",Source scope
+JL398,Transfer conflict handling,Accounts,apps/web/src/app/api/accounts/[id]/actions/route.ts:64,Missing,No equivalent workflow verified in cloud branch,Not verified

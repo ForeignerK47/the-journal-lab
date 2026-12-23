@@ -54,7 +54,7 @@ describe("Hyperliquid trade history exports import as perpetual fills", () => {
     ]);
   });
 
-  it("symbols match broker sync's coin names: HIP-3 markets are dex:COIN and case is kept", () => {
+  it("symbols match statement coin names: HIP-3 markets are dex:COIN and case is kept", () => {
     const result = parse(
       csv([
         "11/13/2025 - 00:00:53,ANTH (io),Open Long,2825.3,0.00688714,19.458223,0.000559,-0.000559",
@@ -88,21 +88,21 @@ describe("Hyperliquid trade history exports import as perpetual fills", () => {
     expect(ids([header, ...rows.reverse()].join("\n"))).toEqual(ids(sample));
   });
 
-  it("fills net with synced fills of the same coin: a file's open and a synced close make one trade", () => {
+  it("fills net with manual fills of the same coin: a file's open and a manual close make one trade", () => {
     const [open] = parse(
       csv(["10/1/2026 - 09:00:00,ETH,Open Long,3000,1,3000,0.5,-0.5"]),
     ).executions;
     expect(open!.importMetadata!.group).toBeUndefined();
-    const synced = {
+    const manual = {
       symbol: "ETH",
       side: "sell" as const,
       quantity: 1,
       price: 3100,
       fee: 0.5,
       executedAt: "2026-10-02T09:00:00.123Z",
-      source: "sync" as const,
+      source: "manual" as const,
     };
-    expect(trips([{ ...open!, source: "import" }, synced])).toMatchObject([
+    expect(trips([{ ...open!, source: "import" }, manual])).toMatchObject([
       { direction: "long", status: "win", grossPnl: 100, netPnl: 99 },
     ]);
   });

@@ -1,7 +1,7 @@
 {
   "name": "the-journal-lab-monorepo",
   "private": true,
-  "description": "The Journal Lab: local-first trading journal with MT5 synchronization and analytics.",
+  "description": "The Journal Lab Cloud \u2022 personal trading journal",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,8 +14,6 @@
   "scripts": {
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
-    "start": "pnpm --filter web start",
-    "preview": "pnpm build && pnpm start",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "pnpm -r --parallel typecheck",
@@ -28,5 +26,6 @@
     "tsup": "^8.5.1",
     "typescript": "^5.9.0",
     "vitest": "^4.1.12"
-  }
+  },
+  "version": "3.0.0"
 }

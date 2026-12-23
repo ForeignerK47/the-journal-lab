@@ -28,7 +28,7 @@ const PERP_SIDES: Record<string, "buy" | "sell"> = {
 };
 
 /**
- * Broker sync reads the API's coin names, so symbols must match them exactly:
+ * Use exact coin symbols:
  * HIP-3 markets read "ANTH (io)" here but "io:ANTH" there, and coins such as
  * kPEPE are case-sensitive.
  */
@@ -41,7 +41,7 @@ const apiCoin = (coin: string): string => {
  * Hyperliquid trade history export (Trade History → Export as CSV): time, coin,
  * dir, px, sz, ntl, fee, closedPnl, one row per fill. Rows carry no fill ID, so
  * identical fills are numbered like NinjaTrader's: the same or a later export
- * imports once. Fills net with synced fills of the same coin (no import group).
+ * imports once. Fills net with other fills of the same coin (no import group).
  */
 export const hyperliquid: ImportFormat = {
   id: HYPERLIQUID_FORMAT_ID,
