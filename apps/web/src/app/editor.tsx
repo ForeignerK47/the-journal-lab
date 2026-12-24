@@ -45,6 +45,7 @@ export function Editor({
     kind: table === "cash" ? "Deposit" : table === "accounts" ? "Personal" : "Daily",
     ...row,
     ...row.details,
+    ...(table === "trades" && row.state === "Open" ? { exit: "", net: "" } : {}),
   });
   const [busy, wait] = useState(false),
     [error, msg] = useState(""),
@@ -140,14 +141,6 @@ export function Editor({
       else {
         const { occurred, opened, gross, marked, stopOutcome, targetOutcome, ...inputs } = clean;
         values = f.mode === "Executions" ? fromFills(inputs, zone) : trade(inputs, zone);
-        if (
-          values.floating !== null &&
-          row.marked &&
-          row.floating != null &&
-          Number(values.floating) === Number(row.floating) &&
-          inputs.exit === row.details?.exit
-        )
-          values.marked = row.marked;
       }
       const key = keyId;
       const blobs = await Promise.all(files.map(compress));
@@ -324,20 +317,14 @@ export function Editor({
                   )}
                   {field("time", "Time", "time", true)}
                   {f.mode !== "Calculate" &&
-                    f.state !== "Draft" &&
-                    (f.state === "Open"
-                      ? field("floating", "Manual floating P&L", "number")
-                      : field("net", "Final net P&L", "number", true))}
+                    f.state === "Closed" &&
+                    field("net", "Final net P&L", "number", true)}
                   {f.mode === "Calculate" || detailed ? (
                     <>
                       {fields(
                         "startDate:Entry date:date,startTime:Entry time:time,entry:Entry price:number",
                       )}
-                      {field(
-                        "exit",
-                        f.state === "Open" ? "Manual mark price" : "Exit price",
-                        "number",
-                      )}
+                      {f.state !== "Open" && field("exit", "Exit price", "number")}
                       {fields(
                         "quantity:Quantity or lots:number,contract:Contract multiplier:number,tickSize:Tick size:number,tickValue:Tick value:number,pip:Pip value:number,commission:Commission:number,exchange:Exchange fees:number,swap:Signed swap:number,other:Other costs:number,stop:Stop loss:number,target:Take profit:number,risk:Initial risk:number",
                       )}

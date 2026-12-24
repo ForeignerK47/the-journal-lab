@@ -104,9 +104,14 @@ export function trade(f: Row, zone: string) {
   const auto = f.mode === "Calculate",
     open = state === "Open";
   let net = null,
-    gross = null,
-    floating = null;
+    gross = null;
   const details: Row = { ...f, zone };
+  delete details.floating;
+  delete details.marked;
+  if (open) {
+    delete details.exit;
+    delete details.net;
+  }
   if (auto && state !== "Draft") {
     const size = amount(f.quantity),
       mult =
@@ -126,19 +131,16 @@ export function trade(f: Row, zone: string) {
       .minus(amount(f.swap || 0));
     for (const k of ["stop", "target"])
       details[k + "Outcome"] = f[k] ? move(f[k]).minus(costs).toFixed(8) : null;
-    if (!open || f.exit) {
+    if (!open) {
       const result = move(f.exit);
-      if (open) floating = result.minus(costs).toFixed(8);
-      else {
-        gross = result.toFixed(8);
-        net = result.minus(costs).toFixed(8);
-      }
+
+      gross = result.toFixed(8);
+      net = result.minus(costs).toFixed(8);
     }
   } else {
     delete details.stopOutcome;
     delete details.targetOutcome;
     if (state === "Closed") net = amount(f.net).toString();
-    if (open && f.floating) floating = amount(f.floating).toString();
   }
   return {
     account: f.account,
@@ -150,8 +152,8 @@ export function trade(f: Row, zone: string) {
     opened,
     occurred,
     risk: risk?.toString() ?? null,
-    floating,
-    marked: floating === null ? null : new Date().toISOString(),
+    floating: null,
+    marked: null,
     reference: f.reference?.trim() || null,
     details,
   };

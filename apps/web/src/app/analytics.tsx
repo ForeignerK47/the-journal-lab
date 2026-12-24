@@ -16,7 +16,6 @@ export function Money({ v, c, neutral = false }: { v: any; c: string; neutral?: 
 }
 export const widgets = [
   "Balance",
-  "Equity",
   "Net P&L",
   "Today",
   "Win rate",
@@ -25,7 +24,6 @@ export const widgets = [
   "Max drawdown",
   "Trades",
   "Average R",
-  "Floating",
   "Realised curve",
   "Performance",
 ];
@@ -46,7 +44,6 @@ export function Analytics({
     money = (v: any, neutral = false) => <Money v={v} c={a.currency} neutral={neutral} />;
   const metrics: Row = {
     Balance: money(r.balance, true),
-    Equity: money(r.floating == null ? null : Number(r.balance) + Number(r.floating), true),
     "Net P&L": money(s.pnl),
     Today: money(r.today),
     "Win rate": s.n ? ((100 * s.wins) / s.n).toFixed(1) + "%" : null,
@@ -55,7 +52,6 @@ export function Analytics({
     "Max drawdown": money(s.n ? -s.drawdown : null),
     Trades: s.n ?? 0,
     "Average R": s.avgr?.toFixed(2),
-    Floating: money(r.floating),
   };
   const report: Row = {
     "Current drawdown": money(s.n ? -s.current_dip : null),
@@ -152,10 +148,7 @@ export function Analytics({
         <h2>
           {a.name} · {a.currency}
         </h2>
-        <small>
-          {a.zone}
-          {r.marked ? " · Manual marks from " + new Date(r.marked).toLocaleString() : ""}
-        </small>
+        <small>{a.zone}</small>
       </header>
       <div className="grid">
         {(page === "Reports"
@@ -181,7 +174,7 @@ export function Analytics({
         )}
       </div>
       {!s.n && <p>No closed trades in this period.</p>}
-      {["Risk", "Prop firms"].includes(page) && (
+      {page === "Prop firms" && (
         <article className="panel">
           <h2>Account rules</h2>
           <p>
@@ -198,12 +191,10 @@ export function Analytics({
             Trading days {s.days ?? 0} / {a.details.minDays || "N/A"} · Next payout{" "}
             {a.details.next || "N/A"} · Split {a.details.split ? a.details.split + "%" : "N/A"}
           </p>
-          <small>
-            Review eligibility manually. Intraday equity and breach history are unavailable.
-          </small>
+          <small>Check eligibility against your firm’s payout rules.</small>
         </article>
       )}
-      {["Risk", "Prop firms"].includes(page) && <Rules a={a} r={r} />}
+      {page === "Prop firms" && <Rules a={a} r={r} />}
     </section>
   );
 }

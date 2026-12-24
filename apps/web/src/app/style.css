@@ -508,3 +508,83 @@ dialog footer {
     grid-column: span 2;
   }
 }
+.classicCards,
+.classicCharts,
+.classicPair {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 12px 0;
+}
+.classicCharts {
+  grid-template-columns: 1fr 2fr 1.5fr;
+}
+.classicPair {
+  grid-template-columns: 2fr 1fr;
+}
+.classic .panel {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.classic h2 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.classic meter {
+  accent-color: var(--accent);
+  width: 100%;
+}
+.dailyBars {
+  display: flex;
+  height: 145px;
+  gap: 2px;
+  background: linear-gradient(transparent 49.5%, var(--line) 50%, transparent 50.5%);
+  overflow: auto;
+}
+.dailyBars div {
+  position: relative;
+  flex: 1;
+  min-width: 3px;
+  border-radius: 3px;
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  font-size: 12px;
+}
+.monthGrid div {
+  border-radius: 6px;
+  background: var(--bg);
+  min-height: 57px;
+  padding: 4px 1px;
+}
+.monthGrid small,
+.monthGrid strong {
+  display: block;
+}
+@media (max-width: 1150px) {
+  .classicCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .classicCards article:last-child {
+    grid-column: 1/-1;
+  }
+  .classicPair,
+  .classicCharts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .monthGrid {
+    min-width: 480px;
+  }
+  .classicPair article {
+    overflow: auto;
+  }
+  .classic .metric div {
+    font-size: 16px;
+  }
+}

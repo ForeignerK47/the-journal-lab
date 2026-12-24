@@ -1,6 +1,6 @@
 # Scope and release blockers
 
-The cloud branch starts at 83fd3d23f1e64ad51e309d7b9d5e215344c3fbc7. It retains the workspace, original matching engine and statement importers, typography, branding and licences. The desktop server, components coupled to its route contracts and old SQLite handlers were removed from this branch. Cloud UI uses new React screens over the Supabase Data API. Legacy is a compact layout sharing the new screens. It is not the original desktop UI. The prior branch and historical commits remain the authoritative fallback.
+The cloud branch starts at 83fd3d23f1e64ad51e309d7b9d5e215344c3fbc7. It retains the workspace, original matching engine and statement importers, typography, branding and licences. The desktop server, components coupled to its route contracts and old SQLite handlers were removed from this branch. Cloud UI uses new React screens over the Supabase Data API. Legacy uses a separate cloud dashboard with the original metrics and Edge Score. It shows closed activity per account. Modern keeps the configurable widget grid. The standalone Risk screen and manual market marks are retired. Existing database fields remain for backup compatibility. The prior branch and historical commits remain the authoritative fallback.
 
 ## Removal audit
 

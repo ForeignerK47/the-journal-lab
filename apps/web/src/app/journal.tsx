@@ -1,3 +1,4 @@
+import { Legacy } from "./legacy";
 import { Security } from "./security";
 import { useEffect, useState, useRef } from "react";
 import {
@@ -6,7 +7,6 @@ import {
   ChartColumn,
   CalendarDays,
   Wallet,
-  Shield,
   Notebook,
   Settings,
   Landmark,
@@ -36,7 +36,6 @@ const routes = {
   Calendar: CalendarDays,
   Journal: BookOpen,
   Reports: ChartColumn,
-  Risk: Shield,
   "Prop firms": Landmark,
   Accounts: Wallet,
   Notebook,
@@ -93,6 +92,7 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
       .catch((e) => msg("Preference not saved. " + e.message));
   }
   function navigate(path: string) {
+    report([]);
     go(path);
     toggle(false);
     skip(0);
@@ -145,7 +145,7 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
     msg("");
     const timer = setTimeout(async () => {
       try {
-        const reports = ["Dashboard", "Reports", "Calendar", "Risk", "Prop firms"].includes(page);
+        const reports = ["Dashboard", "Reports", "Calendar", "Prop firms"].includes(page);
         if (reports) {
           const zones = Array.from(new Set(selected.map((a) => a.zone)));
           const results = await Promise.all(
@@ -270,7 +270,9 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
       </button>
     </footer>
   );
-  const layout: string[] = prefs.layout;
+  const layout: string[] = Array.isArray(prefs.layout)
+    ? prefs.layout.filter((k: string) => widgets.includes(k))
+    : widgets;
   const logout = async () => {
     const r = await db.auth.signOut();
     if (r.error) msg(r.error.message);
@@ -425,6 +427,23 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                 group,
               )}
             {page === "Dashboard" && (
+              <div className="item">
+                <span>Dashboard layout</span>
+                <div>
+                  {["Modern", "Legacy"].map((style) => (
+                    <button
+                      key={style}
+                      aria-pressed={prefs.style === style}
+                      className={prefs.style === style ? "primary" : ""}
+                      onClick={() => save({ style })}
+                    >
+                      {style}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {page === "Dashboard" && prefs.style !== "Legacy" && (
               <details>
                 <summary>Customise dashboard</summary>
                 <section className="panel">
@@ -457,6 +476,8 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
             )}
             {stats.map((r) => {
               const a = selected.find((x) => x.id === r.id);
+              if (a && page === "Dashboard" && prefs.style === "Legacy")
+                return <Legacy key={a.id} db={db} a={a} r={r} prefs={prefs} />;
               return a ? <Analytics key={a.id} a={a} r={r} layout={layout} page={page} /> : null;
             })}
             {page === "Accounts" && (
@@ -606,7 +627,7 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                       </header>
                       {table === "trades" && (
                         <>
-                          <Money v={r.state === "Open" ? r.floating : r.net} c={c} />{" "}
+                          <Money v={r.state === "Closed" ? r.net : null} c={c} />{" "}
                           {r.risk && r.net != null && (
                             <span className={r.net > 0 ? "gain" : r.net < 0 ? "loss" : ""}>
                               {r.net > 0 ? "+" : ""}
