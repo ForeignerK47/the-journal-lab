@@ -68,7 +68,7 @@ export function Analytics({
     "Total R": s.totalr?.toFixed(2),
   };
   let sum = 0;
-  const points: Row[] = groups.map((g) => ({
+  const points: Row[] = (page === "Reports" ? [] : groups).map((g) => ({
     ...g,
     x: Date.parse(g.label),
     v: (sum += Number(g.pnl)),

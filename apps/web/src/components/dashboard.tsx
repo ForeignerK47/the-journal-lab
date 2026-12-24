@@ -52,6 +52,7 @@ interface Bucket {
 }
 
 export interface StatsPayload {
+  costsKnown: boolean;
   timeZone: string;
   metrics: TradeMetrics | null;
   currencyScope: CurrencyScope;
@@ -240,7 +241,13 @@ export function DashboardContent({
                   )}
                   <div className="mt-1 text-xs text-muted-foreground">
                     {fmtCount(m.closedTrades, "closed trade")} ·{" "}
-                    <Pnl value={-m.fees} currency={currency} /> fees
+                    {data.costsKnown ? (
+                      <>
+                        <Pnl value={-m.fees} currency={currency} /> net costs
+                      </>
+                    ) : (
+                      "Costs unavailable"
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -566,9 +573,15 @@ export function DashboardContent({
                             {position.symbol}
                           </span>
                           <span className="tnum text-xs text-muted-foreground">
-                            {fmtNumber(position.quantity, 4)} @{" "}
+                            {Number.isFinite(position.quantity)
+                              ? fmtNumber(position.quantity, 4)
+                              : "—"}{" "}
+                            @{" "}
                             <MonetaryValue>
-                              {fmtNumber(position.avgEntry)} {position.currency}
+                              {Number.isFinite(position.avgEntry)
+                                ? fmtNumber(position.avgEntry)
+                                : "—"}{" "}
+                              {position.currency}
                             </MonetaryValue>
                           </span>
                         </div>
@@ -657,7 +670,7 @@ export function DashboardContent({
                   <div className="mt-1 text-xs text-muted-foreground">
                     {m.avgRealizedR !== null && m.tradesWithRisk > 0
                       ? `avg ${fmtNumber(m.avgRealizedR)}R over ${m.tradesWithRisk} risk-tagged trades`
-                      : "tag stop-losses to unlock R multiples"}
+                      : "Enter initial risk to see R multiples"}
                   </div>
                 </CardContent>
               </Card>

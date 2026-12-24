@@ -19,7 +19,7 @@ export function Workspace11() {
     [query, search] = useState(""),
     [draft, select] = useState<string[]>([]),
     [stars, star] = useState<string[]>([]);
-  const ids: string[] = prefs.ids || [],
+  const ids: string[] = accounts.filter((a) => prefs.ids?.includes(a.id)).map((a) => a.id),
     list = accounts.map((a) => ({
       ...a,
       id: String(a.id),
@@ -33,6 +33,7 @@ export function Workspace11() {
     save({ ids: all ? null : draft });
     set(false);
   }
+  if (privacy || !accounts.length) return null;
   return (
     <section
       aria-label="Reporting workspace"
@@ -43,7 +44,6 @@ export function Workspace11() {
         size="sm"
         className="max-w-full"
         onClick={() => {
-          refresh();
           select(ids);
           search("");
           star((localStorage.getItem("stars12") || "").split(",").filter(Boolean));
@@ -158,7 +158,8 @@ export function Workspace11() {
 export function Snapshot11() {
   const { prefs, accounts } = useWorkspace(),
     privateMode = usePrivacy(),
-    a = accounts.filter((x) => !prefs.ids || prefs.ids.includes(x.id));
+    matches = accounts.filter((x) => !prefs.ids || prefs.ids.includes(x.id)),
+    a = matches.length ? matches : accounts;
   const account = a.length === 1 ? a[0] : null;
   const show = (v?: number) =>
     privateMode
@@ -207,8 +208,8 @@ function PeriodReview() {
             <dl className="grid grid-cols-2 gap-2 tabular-nums">
               {[
                 ["Net P&L", m.netPnl],
-                ["Gross P&L", m.grossPnl],
-                ["Fees", -m.fees],
+                ["Gross P&L", data.costsKnown ? m.grossPnl : null],
+                ["Net costs", data.costsKnown ? -m.fees : null],
                 ["Maximum drawdown", -Math.abs(m.maxDrawdown)],
                 ["Expectancy", m.expectancy],
                 ["Win rate", fmtPercent(m.winRate)],

@@ -10,6 +10,7 @@ export const periods = [
   "This Week",
   "Last Week",
   "Last 30 Days",
+  "Last 90 Days",
   "This Month",
   "Last Month",
   "Last 3 Months",
@@ -47,6 +48,9 @@ export function range(p: string, start: string, end: string, today = T.Now.plain
     case "Last Month":
       a = m.subtract({ months: 1 });
       b = m.subtract({ days: 1 });
+      break;
+    case "Last 90 Days":
+      a = today.subtract({ days: 89 });
       break;
     case "Last 7 Days":
     case "Last 30 Days":

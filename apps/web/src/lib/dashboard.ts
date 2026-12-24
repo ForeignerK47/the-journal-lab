@@ -87,6 +87,7 @@ export function dashboard(
   const selected = rows.filter(
     (t) =>
       !t.deleted &&
+      (t.state === "Closed" || t.state === "Open") &&
       (!filters.symbol || t.symbol === filters.symbol) &&
       (!filters.side || t.side === filters.side) &&
       (!filters.strategy || t.strategy === filters.strategy) &&
@@ -115,13 +116,14 @@ export function dashboard(
       symbol: t.symbol,
       direction: t.side === "Buy" ? "long" : "short",
       openedAt: t.opened || t.occurred,
-      quantity: t.qty == null ? NaN : Number(t.qty),
-      avgEntry: t.entry == null ? NaN : Number(t.entry),
+      quantity: t.qty == null || t.qty === "" ? NaN : Number(t.qty),
+      avgEntry: t.entry == null || t.entry === "" ? NaN : Number(t.entry),
       currency: currency || "",
     }));
   metrics.openTrades = openPositions.length;
   metrics.totalTrades += openPositions.length;
   return {
+    costsKnown: trades.length > 0 && selected.every((t) => t.state !== "Closed" || t.gross != null),
     timeZone,
     metrics: currency ? metrics : null,
     edgeScore: currency ? edge : null,

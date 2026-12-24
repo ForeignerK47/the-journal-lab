@@ -23,6 +23,7 @@ export function Editor({
   accounts,
   close,
   done,
+  onSaved,
 }: {
   db: DB;
   uid: string;
@@ -31,11 +32,16 @@ export function Editor({
   accounts: Row[];
   close: () => void;
   done: () => void;
+  onSaved: () => void;
 }) {
   const [keyId, rotate] = useState(() => row.id || crypto.randomUUID());
   const dialog = useRef<HTMLDialogElement>(null);
   const [f, set] = useState<Row>({
     account: accounts[0]?.id,
+    day: today(accounts[0]?.zone || "UTC"),
+    format: "Quick",
+    matching: "fifo",
+    stage: "Review",
     zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     currency: "USD",
     side: "Buy",
@@ -43,8 +49,8 @@ export function Editor({
     state: "Closed",
     status: "Received",
     kind: table === "cash" ? "Deposit" : table === "accounts" ? "Personal" : "Daily",
-    ...row,
     ...row.details,
+    ...row,
     ...(table === "trades" && row.state === "Open" ? { exit: "", net: "" } : {}),
   });
   const [busy, wait] = useState(false),
@@ -141,6 +147,20 @@ export function Editor({
       else {
         const { occurred, opened, gross, marked, stopOutcome, targetOutcome, ...inputs } = clean;
         values = f.mode === "Executions" ? fromFills(inputs, zone) : trade(inputs, zone);
+        if (
+          row.id &&
+          row.details?.statement &&
+          f.mode === "Confirmed net" &&
+          values.state === "Closed" &&
+          row.account === values.account &&
+          row.symbol === values.symbol &&
+          row.side === values.side &&
+          Number(row.net) === Number(values.net) &&
+          Date.parse(row.occurred) === Date.parse(values.occurred)
+        ) {
+          values.gross = row.gross;
+          if (!values.opened) values.opened = row.opened;
+        }
       }
       const key = keyId;
       const blobs = await Promise.all(files.map(compress));
@@ -165,6 +185,7 @@ export function Editor({
         }
       }
       if (again) {
+        onSaved();
         rotate(crypto.randomUUID());
         set({
           account: f.account,
@@ -173,6 +194,8 @@ export function Editor({
           date: f.date,
           format: f.format,
           mode: f.mode,
+          matching: f.matching,
+          stage: "Review",
           state: "Closed",
         });
         add([]);
@@ -338,7 +361,7 @@ export function Editor({
               )}
               {detailed &&
                 fields(
-                  "reference:External ID,asset:Asset class,riskPct:Risk %:number,reward:Planned reward:number,ratio:Planned R:R,session:Session,strategy:Strategy,setup:Setup,quality:Quality,confidence:Confidence,emotion:Emotions,mistakes:Mistakes,violations:Rule violations,tags:Tags,lessons:Lessons:area",
+                  "reference:External ID,asset:Asset class,riskPct:Risk %:number,reward:Planned reward:number,ratio:Planned reward / risk,session:Session,strategy:Strategy,setup:Setup,quality:Quality,confidence:Confidence,emotion:Emotions,mistakes:Mistakes,violations:Rule violations,tags:Tags,lessons:Lessons:area",
                 )}
               {field("notes", "Notes", "area")}
             </>
@@ -349,6 +372,7 @@ export function Editor({
               <label>
                 Images · {files.length} selected
                 <input
+                  key={keyId}
                   type="file"
                   multiple
                   accept="image/jpeg,image/png,image/webp"

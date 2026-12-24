@@ -73,7 +73,10 @@ export function Backup({
           Papa.unparse(
             records
               .trades!.filter((r) => !r.deleted)
-              .map((r) => ({ ...r, details: JSON.stringify(r.details) })),
+              .map(({ floating, marked, details, ...r }) => {
+                const { floating: oldMark, marked: oldTime, ...clean } = details || {};
+                return { ...r, details: JSON.stringify(clean) };
+              }),
             { escapeFormulae: true },
           ),
         );

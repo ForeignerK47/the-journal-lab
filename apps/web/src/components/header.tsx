@@ -13,7 +13,7 @@ export function Header({
   rows: Row[];
   filters: Row;
   change: (f: Row) => void;
-  add: () => void;
+  add?: () => void;
 }) {
   const { page, prefs, save, refresh, accounts } = useWorkspace();
   const [open, set] = useState(false),
@@ -87,10 +87,12 @@ export function Header({
       <Button variant="ghost" size="icon" aria-label="Refresh" onClick={refresh}>
         <RefreshCw />
       </Button>
-      <Button size="sm" onClick={add}>
-        <Plus />
-        {accounts.length ? "Add trade" : "Add account"}
-      </Button>
+      {add && accounts.length > 0 && (page === "Dashboard" || page === "Trades") && (
+        <Button size="sm" onClick={add}>
+          <Plus />
+          Add trade
+        </Button>
+      )}
     </div>
   );
 }

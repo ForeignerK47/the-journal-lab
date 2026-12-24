@@ -79,7 +79,7 @@ export function Period10({
   timeZone: string;
   query: string;
 }) {
-  const { data: x, prior: z, prefs, save } = useWorkspace();
+  const { page, data: x, prior: z, prefs, save } = useWorkspace();
   const p = new URLSearchParams(prefs.comparison || "");
   let [open, set] = useState(false),
     [a, A] = useState(""),
@@ -91,7 +91,7 @@ export function Period10({
     hidden = usePrivacy();
   const today = dayKeyOf(new Date().toISOString(), timeZone),
     prior = new URLSearchParams(query),
-    compare = !!p.get("priorFrom") && !!p.get("priorTo") && !hidden;
+    compare = page === "Dashboard" && !!p.get("priorFrom") && !!p.get("priorTo") && !hidden;
   prior.set("from", p.get("priorFrom") || "");
   prior.set("to", p.get("priorTo") || "");
   return (
@@ -147,27 +147,29 @@ export function Period10({
               />
             ))}
           </div>
-          <label>
-            Compare with{" "}
-            <select
-              className="rounded border bg-card p-2"
-              value={mode}
-              onChange={(e) => M(e.target.value)}
-            >
-              {[
-                "Off",
-                "Previous equivalent",
-                "Previous week",
-                "Previous month",
-                "Previous year",
-                "Custom",
-              ].map((n, i) => (
-                <option disabled={i === 1 && !a} key={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
+          {page === "Dashboard" && (
+            <label>
+              Compare with{" "}
+              <select
+                className="rounded border bg-card p-2"
+                value={mode}
+                onChange={(e) => M(e.target.value)}
+              >
+                {[
+                  "Off",
+                  "Previous equivalent",
+                  "Previous week",
+                  "Previous month",
+                  "Previous year",
+                  "Custom",
+                ].map((n, i) => (
+                  <option disabled={i === 1 && !a} key={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {mode === "Custom" && (
             <div className="grid grid-cols-2">
               {[c, d].map((v, i) => (
@@ -194,7 +196,7 @@ export function Period10({
                 q.set("from", a);
                 q.set("to", b);
               }
-              if (mode !== "Off") {
+              if (page === "Dashboard" && mode !== "Off") {
                 let [l, r] =
                   mode === "Custom"
                     ? [c, d]
@@ -208,7 +210,28 @@ export function Period10({
                 q.set("priorTo", r!);
               }
               save({
-                period: a ? "Custom Range" : "All Time",
+                period: !a
+                  ? "All Time"
+                  : mode !== "Off"
+                    ? "Custom Range"
+                    : [
+                        "All Time",
+                        "Today",
+                        "Yesterday",
+                        "This Week",
+                        "Last Week",
+                        "Last 7 Days",
+                        "This Month",
+                        "Last Month",
+                        "Last 30 Days",
+                        "Last 90 Days",
+                        "Last 3 Months",
+                        "Last 6 Months",
+                        "Last 1 Year",
+                        "This Year",
+                        "Last Year",
+                        "Year to Date",
+                      ][preset] || "Custom Range",
                 start: a,
                 end: b,
                 comparison: q.toString(),

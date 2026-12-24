@@ -456,3 +456,9 @@
     }
   }
 }
+:root.dark.dim[data-ui] {
+  --background: #202a39;
+  --card: #293648;
+  --border: #465568;
+  --viz-surface: #293648;
+}

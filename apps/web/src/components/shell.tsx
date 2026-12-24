@@ -280,7 +280,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <PageTransition>
-        <Workspace11 />
+        {!["/accounts", "/settings"].includes(pathname) && <Workspace11 />}
         {children}
       </PageTransition>
     </div>

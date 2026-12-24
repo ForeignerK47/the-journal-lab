@@ -70,8 +70,7 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
   const [page, go] = useState("Dashboard"),
     [prefs, apply] = useState<Row>(defaults),
     [ready, start] = useState(false),
-    [menu, toggle] = useState(false),
-    [collapsed, collapse] = useState(false);
+    [saved, setSaved] = useState(false);
   const [accounts, list] = useState<Row[]>([]),
     [stats, report] = useState<Row[]>([]),
     [rows, show] = useState<Row[]>([]),
@@ -89,6 +88,11 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
   const refresh = () => update((v) => v + 1),
     queue = useRef(Promise.resolve());
   function save(change: Row) {
+    if ("ids" in change || "period" in change) {
+      skip(0);
+      open("");
+      if ("ids" in change) filter({});
+    }
     const settings = { ...prefs, ...change };
     apply(settings);
     queue.current = queue.current
@@ -98,9 +102,10 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
       .catch((e) => msg("Preference not saved. " + e.message));
   }
   function navigate(path: string) {
+    show([]);
     report([]);
     go(path);
-    toggle(false);
+
     skip(0);
     find("");
     open("");
@@ -122,10 +127,12 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
   useLayoutEffect(() => {
     document.documentElement.dataset.ui = prefs.r12Style === "Legacy" ? "legacy" : "modern";
     document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("dim", prefs.theme === "Dim");
     window.dispatchEvent(new Event("ui10"));
-  }, [prefs.r12Style, dark]);
+  }, [prefs.r12Style, prefs.theme, dark]);
   const active = accounts.filter((a) => !a.archived),
-    selected = active.filter((a) => prefs.ids == null || prefs.ids.includes(a.id)),
+    matching = active.filter((a) => prefs.ids == null || prefs.ids.includes(a.id)),
+    selected = matching.length ? matching : active,
     ids = selected.map((a) => a.id);
   const zone = selected[0]?.zone || "UTC";
   const { lo: from, hi: to } = range(
@@ -286,13 +293,23 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
               ? q.or("account.is.null,account.in.(" + ids.join(",") + ")")
               : q.is("account", null);
             if (review) q = q.eq("kind", review);
+            else if (page === "Journal")
+              q = q.in("kind", ["Daily", "Weekly", "Monthly", "Plan", "Checklist", "Psychology"]);
             if (search) q = q.ilike("body", "%" + search + "%");
           }
           if (lo && hi) q = q.gte("day", lo).lte("day", hi);
           q = q.order("day", { ascending: false });
         }
-        const result = checked(await q.order("id").range(offset, offset + 40));
-        if (valid) show(result);
+        const result = checked(
+          await q
+            .order("id")
+            .range(offset, offset + 40)
+            .abortSignal(ctrl.signal),
+        );
+        if (valid) {
+          if (!result.length && offset > 0) skip(Math.max(0, offset - 40));
+          else show(result);
+        }
       } catch (e: any) {
         if (valid) msg(e.message);
       } finally {
@@ -304,7 +321,22 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
       ctrl.abort();
       clearTimeout(timer);
     };
-  }, [ready, page, accounts, dimension, offset, prefs, search, trash, online]);
+  }, [
+    ready,
+    page,
+    accounts,
+    dimension,
+    offset,
+    prefs.ids,
+    prefs.period,
+    prefs.start,
+    prefs.end,
+    prefs.comparison,
+    masked,
+    search,
+    trash,
+    online,
+  ]);
   async function mutate(task: PromiseLike<any>) {
     try {
       checked(await task);
@@ -379,7 +411,14 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
         }}
       >
         <Shell>
-          {!masked && <Header rows={current || []} filters={filters} change={filter} add={add} />}
+          {!masked && (
+            <Header
+              rows={current || []}
+              filters={filters}
+              change={filter}
+              add={trash || !ids.length ? undefined : add}
+            />
+          )}
           {!masked && page === "Dashboard" && selected.length > 0 && (
             <DashboardContent
               key={prefs.r12Style}
@@ -405,16 +444,27 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
             ) : (
               <>
                 {error && <p role="alert">{error}</p>}
-                {!active.length && !["Settings", "Accounts"].includes(page) && (
-                  <article className="panel">
-                    <h2>Start your journal</h2>
-                    <p>Create an account with its starting balance and trading timezone.</p>
-                    <button className="primary" onClick={() => newRow("accounts")}>
-                      Create account
-                    </button>
-                  </article>
+                {!active.length &&
+                  [
+                    "Dashboard",
+                    "Trades",
+                    "Ledger",
+                    "Import",
+                    "Calendar",
+                    "Reports",
+                    "Prop firms",
+                  ].includes(page) && (
+                    <article className="panel">
+                      <h2>Start your journal</h2>
+                      <p>Create an account with its starting balance and trading timezone.</p>
+                      <button className="primary" onClick={() => newRow("accounts")}>
+                        Create account
+                      </button>
+                    </article>
+                  )}
+                {!!active.length && !ids.length && !["Accounts", "Settings"].includes(page) && (
+                  <p>Choose accounts to see their records.</p>
                 )}
-                {!!active.length && !ids.length && <p>Choose accounts to see their records.</p>}
                 {page === "Reports" &&
                   select(
                     "Group results",
@@ -516,9 +566,9 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                 )}
                 {page === "Import" && !!active.length && (
                   <>
-                    <Importer accounts={active} db={db} done={refresh} />
+                    <Importer key={ids.join(",")} accounts={selected} db={db} done={refresh} />
                     <h2>Import history</h2>
-                    {Array.from(new Set(rows.map((r) => r.batch))).map((batch) => (
+                    {Array.from(new Set(rows.slice(0, 40).map((r) => r.batch))).map((batch) => (
                       <div key={batch} className="item">
                         {batch}
                         <button
@@ -565,7 +615,13 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                               ? active.length
                                 ? newRow("cash")
                                 : newRow("accounts")
-                              : newRow("reviews", { kind: review || "Daily" })
+                              : newRow("reviews", {
+                                  kind: review || "Daily",
+                                  day:
+                                    from && from === to
+                                      ? from
+                                      : Temporal.Now.plainDateISO(zone).toString(),
+                                })
                           }
                         >
                           New entry
@@ -621,12 +677,14 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                           {table === "cash" && (
                             <Money
                               v={
-                                ["Fee", "Reset", "Challenge"].includes(r.kind)
+                                ["Withdrawal", "Payout", "Fee", "Reset", "Challenge"].includes(
+                                  r.kind,
+                                )
                                   ? -r.amount
                                   : r.amount
                               }
                               c={c}
-                              neutral={!["Fee", "Reset", "Challenge", "Refund"].includes(r.kind)}
+                              neutral={false}
                             />
                           )}
                           <p>{r.body || r.details?.notes || r.memo}</p>
@@ -638,6 +696,7 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                                   newRow(table, {
                                     ...r,
                                     id: undefined,
+                                    reference: null,
                                     details: { ...r.details, reference: "" },
                                   })
                                 }
@@ -718,9 +777,15 @@ export default function Journal({ db, uid }: { db: DB; uid: string }) {
                         ? [...selected, ...active.filter((a) => !ids.includes(a.id))]
                         : active
                     }
-                    close={() => edit(null)}
+                    close={() => {
+                      edit(null);
+                      if (saved) refresh();
+                      setSaved(false);
+                    }}
+                    onSaved={() => setSaved(true)}
                     done={() => {
                       edit(null);
+                      setSaved(false);
                       refresh();
                     }}
                   />
