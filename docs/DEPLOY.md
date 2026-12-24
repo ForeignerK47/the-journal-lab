@@ -21,3 +21,9 @@ Weekly and before a release, stop editing on other devices. Settings → Portabi
 Rehearse restoration only into a fresh project with the same migrations. Provision the new owner, select the trusted JSON file and confirm. The transaction remaps owner IDs and refuses a nonempty account or review table. Reattach files separately. Validate counts, currency totals and timestamps before use. A download spanning concurrent changes is not a transaction snapshot.
 
 For updates, test the new commit and any additive schema migrations before an authorised production build. Netlify serves the new static release on reload. For rollback republish the last compatible deploy, leaving data untouched. If schema compatibility changes, restore into a separate project and validate before changing environment variables. Rebuild whenever the public project settings change.
+
+## Registration gate
+
+Migration 005 adds a deferred registration constraint to auth.users. Admin creation must confirm the email in the creation transaction. Use the dashboard Add user → Create new user with Auto Confirm User enabled. Do not use the invite workflow. Keep public registrations disabled and email confirmation required. No journal access is granted until the verified UUID is inserted into journal_private.owner by an administrator. Once bound, the gate refuses additional users. Never remove the original identity during recovery. If the provider changes its creation sequence, verify signups are disabled before an administrator reviews the trigger in SQL Editor.
+
+The first Netlify production release was an uploaded build. It does not establish Git continuous deployment. Keep team login enabled and link the GitHub repository with production branch feature/cloud-journal before relying on automatic redeploys.
