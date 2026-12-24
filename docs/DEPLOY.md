@@ -3,7 +3,7 @@
 Use only a new, empty Supabase Free project. Avoid projects with existing users, tables, buckets or records. Do not enter any account credentials into the journal.
 
 1. Sign in to Supabase using the owner's email. Create a Free organisation and project, decline paid options and store the generated database password in a password manager. Keep the Data API enabled for public. Disable public signups, anonymous sign-ins and unused providers in Authentication. Keep email and password enabled and apply a strong password policy and Auth rate limits.
-2. In SQL Editor run the three scripts under supabase/migrations once in numeric order. Do not run test code or seed scripts. The first migration defines a private single-slot allowlist. The second creates a private bucket. The third installs restricted recovery. Never expose journal_private through the Data API.
+2. In SQL Editor run all migration scripts under supabase/migrations once in numeric order. Do not run test code or seed scripts. The first migration defines a private single-slot allowlist. The second creates a private bucket. The third installs restricted recovery. Never expose journal_private through the Data API.
 3. In Authentication → Users create one confirmed user with your own email and unique password. Copy its UUID, replace the placeholder below and execute once in SQL Editor. Confirm the row count. Do not expose this table or grant it to clients.
 
        insert into journal_private.owner(id) values ('YOUR-OWNER-UUID');

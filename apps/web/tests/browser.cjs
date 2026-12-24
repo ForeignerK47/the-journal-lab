@@ -11,7 +11,7 @@ create schema storage; create table storage.buckets(id text,name text,public boo
 create table storage.objects(bucket_id text,name text);alter table storage.objects enable row level security;
 grant usage on schema storage to authenticated;grant select,insert on storage.objects to authenticated;
 create function storage.foldername(text) returns text[] language sql as $$select string_to_array($1,'/')$$;`);
-  for (let f of ["001_cloud", "002_storage", "003_restore"])
+  for (let f of ["001_cloud", "002_storage", "003_restore", "004_permissions"])
     await db.exec(readFileSync("supabase/migrations/" + f + ".sql", "utf8"));
   let owner = "11111111-1111-4111-8111-111111111111",
     other = "22222222-2222-4222-8222-222222222222";
